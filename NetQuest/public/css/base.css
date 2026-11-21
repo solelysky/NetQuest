@@ -124,3 +124,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 @media print{.nb{display:none}}
+
+/* Tablet navbar: keep "Sign out" on one line and give the links a little less room */
+.nb-out{white-space:nowrap}
+@media (min-width:769px) and (max-width:960px){
+  .nb-in{gap:14px}
+  .nb-menu{gap:12px}
+  .nb-links a{padding:10px 8px}
+  .nb-name{max-width:100px}
+}

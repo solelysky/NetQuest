@@ -94,3 +94,28 @@ tr:last-child td{border-bottom:0}
   .track{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.xpbar i,.fill{transition:none}}
+
+/* ---------- Responsive polish ---------- */
+/* Phones: each table row becomes a small card, so nothing is cut off or needs side-scrolling */
+@media (max-width:640px){
+  .table-wrap{overflow:visible}
+  table{min-width:0}
+  table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border:1px solid var(--line);border-radius:var(--radius);padding:6px 14px;margin-bottom:12px}
+  td{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);white-space:normal;text-align:right}
+  td:last-child{border-bottom:0}
+  td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;text-align:left;flex:none}
+  td.main{font-weight:700;font-size:15px}
+  td.r{text-align:right}
+  td.empty{display:block;text-align:center}
+  td.empty::before{content:none}
+}
+/* Tablets and phones: easier to tap */
+@media (max-width:960px){
+  .nb-logo{min-height:44px}
+  .nb-out{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+}
+@media (max-width:768px){
+  .board li{padding:14px 12px}
+}

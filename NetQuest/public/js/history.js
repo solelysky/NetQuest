@@ -49,15 +49,16 @@
 
     d.rows.forEach(function (r) {
       var tr = el('tr');
-      tr.appendChild(el('td', '', fmtDate(r.date)));
-      tr.appendChild(el('td', '', String(r.level)));
-      tr.appendChild(el('td', '', r.title));
-      tr.appendChild(el('td', '', r.topic));
-      var res = el('td'); res.appendChild(el('span', 'pill ' + (r.result === 'Solved' ? 'ok' : 'no'), r.result)); tr.appendChild(res);
-      tr.appendChild(starsCell(r.stars));
-      tr.appendChild(el('td', 'r', fmtTime(r.timeSeconds)));
-      tr.appendChild(el('td', 'r', r.accuracy + '%'));
-      tr.appendChild(el('td', 'r', (r.xp > 0 ? '+' : '') + r.xp));
+      function cell(label, node) { node.setAttribute('data-label', label); tr.appendChild(node); }
+      cell('Date', el('td', '', fmtDate(r.date)));
+      cell('Level', el('td', '', String(r.level)));
+      cell('Challenge', el('td', 'main', r.title));
+      cell('Topic', el('td', '', r.topic));
+      var res = el('td'); res.appendChild(el('span', 'pill ' + (r.result === 'Solved' ? 'ok' : 'no'), r.result)); cell('Result', res);
+      cell('Stars', starsCell(r.stars));
+      cell('Time', el('td', 'r', fmtTime(r.timeSeconds)));
+      cell('Accuracy', el('td', 'r', r.accuracy + '%'));
+      cell('XP', el('td', 'r', (r.xp > 0 ? '+' : '') + r.xp));
       body.appendChild(tr);
     });
 

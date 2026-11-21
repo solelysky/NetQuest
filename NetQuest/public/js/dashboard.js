@@ -114,17 +114,18 @@
     body.textContent = '';
     if (!rows.length) {
       var tr = el('tr'), td = el('td', '', 'No attempts yet. Start your first challenge!');
-      td.colSpan = 7; tr.appendChild(td); body.appendChild(tr); return;
+      td.colSpan = 7; td.className = 'empty'; tr.appendChild(td); body.appendChild(tr); return;
     }
     rows.forEach(function (r) {
       var tr = el('tr');
-      tr.appendChild(el('td', '', String(r.level)));
-      tr.appendChild(el('td', '', r.title));
-      tr.appendChild(el('td', '', r.topic));
-      var res = el('td'); res.appendChild(el('span', 'pill ' + (r.result === 'Solved' ? 'ok' : 'no'), r.result)); tr.appendChild(res);
-      tr.appendChild(el('td', 'r', (r.xp > 0 ? '+' : '') + r.xp));
-      tr.appendChild(el('td', 'r', r.accuracy + '%'));
-      tr.appendChild(el('td', '', new Date(r.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })));
+      function cell(label, node) { node.setAttribute('data-label', label); tr.appendChild(node); }
+      cell('Level', el('td', '', String(r.level)));
+      cell('Challenge', el('td', 'main', r.title));
+      cell('Topic', el('td', '', r.topic));
+      var res = el('td'); res.appendChild(el('span', 'pill ' + (r.result === 'Solved' ? 'ok' : 'no'), r.result)); cell('Result', res);
+      cell('XP', el('td', 'r', (r.xp > 0 ? '+' : '') + r.xp));
+      cell('Accuracy', el('td', 'r', r.accuracy + '%'));
+      cell('Date', el('td', '', new Date(r.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })));
       body.appendChild(tr);
     });
   }

@@ -113,3 +113,11 @@ input[type=date]{min-height:48px}
 }
 @media (max-width:420px){.row{grid-template-columns:1fr;gap:0}.code{gap:6px}.code input{height:52px;font-size:20px}}
 @media (prefers-reduced-motion:reduce){.packet{display:none}*{transition:none!important}}
+
+/* Bigger tap targets on touch screens */
+@media (max-width:860px){
+  .linkbtn{min-height:44px;padding:0 4px;display:inline-flex;align-items:center}
+  .check{min-height:44px;align-items:center}
+  .check input{width:22px;height:22px;margin:0}
+  .tab{min-height:48px}
+}
