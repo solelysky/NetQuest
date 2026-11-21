@@ -1,4 +1,23 @@
 {
+  "name": "netquest",
+  "version": "1.0.0",
+  "description": "NetQuest – Network Troubleshooting Simulation Game",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/solelysky/NetQuest.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/solelysky/NetQuest/issues"
+  },
+  "homepage": "https://github.com/solelysky/NetQuest#readme",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
