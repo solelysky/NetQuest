@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Start NetQuest (opens http://localhost:3000)",
+            "program": "${workspaceFolder}/NetQuest/server.js",
+            "cwd": "${workspaceFolder}/NetQuest",
+            "console": "integratedTerminal",
+            "serverReadyAction": {
+                "pattern": "running at (https?://\\S+)",
+                "uriFormat": "%s",
+                "action": "openExternally"
+            }
+        }
+    ]
+}

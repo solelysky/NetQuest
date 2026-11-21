@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NetQuest – Sign in or create an account</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="brand">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="NetQuest">
+        <rect width="48" height="48" rx="11" fill="#0a9b4a"/>
+        <path d="M14 35V13l20 22V13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#000" stroke="#fff" stroke-width="2.5"><circle cx="14" cy="13" r="4.2"/><circle cx="14" cy="35" r="4.2"/><circle cx="34" cy="13" r="4.2"/><circle cx="34" cy="35" r="4.2"/></g>
+      </svg>
+      <span>Net<b>Quest</b></span>
+    </div>
+    <div>
+      <h1>Fix the network. Earn the XP.</h1>
+      <p>Troubleshoot realistic network problems, from IP addresses and VLANs to DHCP and DNS, and track your progress level by level.</p>
+      <svg class="topo" viewBox="0 0 460 230" role="img" aria-label="Network diagram: two PCs connect through a switch and a router to the internet. PC2 has a faulty link.">
+        <g fill="none" stroke-width="2.5" stroke-linecap="round">
+          <path d="M60 60 L190 115" stroke="#2fd17a"/>
+          <path d="M60 170 L190 115" stroke="#e8a317" stroke-dasharray="6 7"/>
+          <path d="M190 115 L320 115" stroke="#2fd17a"/>
+          <path d="M320 115 L420 115" stroke="#2fd17a"/>
+        </g>
+        <g fill="#000" stroke-width="2">
+          <rect x="34" y="40" width="52" height="40" rx="8" stroke="#2fd17a"/>
+          <rect x="34" y="150" width="52" height="40" rx="8" stroke="#e8a317"/>
+          <rect x="164" y="95" width="52" height="40" rx="8" stroke="#2fd17a"/>
+          <rect x="294" y="95" width="52" height="40" rx="8" stroke="#2fd17a"/>
+          <rect x="394" y="95" width="52" height="40" rx="8" stroke="#2fd17a"/>
+        </g>
+        <text class="tag" fill="#2fd17a" text-anchor="middle" font-size="12" font-weight="700" x="60" y="65">PC1</text>
+        <text class="tag" fill="#2fd17a" text-anchor="middle" font-size="12" font-weight="700" x="60" y="175">PC2</text>
+        <text class="tag" fill="#2fd17a" text-anchor="middle" font-size="12" font-weight="700" x="190" y="120">SW1</text>
+        <text class="tag" fill="#2fd17a" text-anchor="middle" font-size="12" font-weight="700" x="320" y="120">R1</text>
+        <text class="tag" fill="#2fd17a" text-anchor="middle" font-size="12" font-weight="700" x="420" y="120">WAN</text>
+        <text fill="#2fd17a" text-anchor="middle" font-size="11" x="60" y="98">192.168.10.2</text>
+        <text class="tag" fill="#2fd17a" text-anchor="middle" font-size="12" font-weight="700" x="60" y="208">169.254.7.12</text>
+        <text fill="#2fd17a" text-anchor="middle" font-size="11" x="320" y="152">192.168.10.1</text>
+        <circle class="packet" r="5" fill="#fff"><animateMotion dur="4s" repeatCount="indefinite" path="M60 60 L190 115 L320 115 L420 115"/></circle>
+      </svg>
+    </div>
+    <small>© 2026 NetQuest. All rights reserved.</small>
+  </aside>
+
+  <main class="panel">
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="login">Sign in</button>
+        <button class="tab" role="tab" id="tab-register" aria-selected="false" aria-controls="register">Create account</button>
+      </div>
+
+      <!-- Sign in -->
+      <section id="login" role="tabpanel" aria-labelledby="tab-login">
+        <h2>Welcome back</h2>
+        <p class="sub">Sign in with your email or username.</p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="l-id">Email or username</label>
+            <input type="text" id="l-id" autocomplete="username">
+            <div class="msg">Enter your email or username.</div>
+          </div>
+          <div class="field">
+            <label for="l-pass">Password</label>
+            <div class="input">
+              <input type="password" id="l-pass" autocomplete="current-password">
+              <button type="button" class="eye" data-for="l-pass" aria-label="Show password">Show</button>
+            </div>
+            <div class="msg">Enter your password.</div>
+          </div>
+          <div class="between">
+            <label class="check"><input type="checkbox" id="remember"> Keep me signed in</label>
+            <button type="button" class="linkbtn" data-go="forgot">Forgot password?</button>
+          </div>
+          <div class="form-error hidden" id="loginError" role="alert"></div>
+          <button class="btn" type="submit">Sign in</button>
+        </form>
+        <p class="alt"> <button type="button" class="linkbtn" data-go="register">Create an account</button></p>
+      </section>
+
+      <!-- Register -->
+      <section id="register" role="tabpanel" aria-labelledby="tab-register" class="hidden">
+        <h2>Create your account</h2>
+        <p class="sub">Fill in your details to start your first level.</p>
+        <form id="regForm" novalidate>
+          <div class="field">
+            <label for="r-name">Full name</label>
+            <input type="text" id="r-name" autocomplete="name" placeholder="Juan Dela Cruz">
+            <div class="msg">Enter your full name.</div>
+          </div>
+          <div class="field">
+            <label for="r-user">Username / In-game name (IGN)</label>
+            <input type="text" id="r-user" autocomplete="username" maxlength="16" placeholder="PacketHunter_21">
+            <div class="hint">3–16 characters: letters, numbers and underscores.</div>
+            <div class="msg">Enter a valid username.</div>
+          </div>
+          <div class="field">
+            <label for="r-email">Email address</label>
+            <input type="email" id="r-email" autocomplete="email" placeholder="name@example.com">
+            <div class="msg">Enter a valid email address.</div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="r-dob">Date of birth</label>
+              <input type="date" id="r-dob" autocomplete="bday">
+              <div class="msg">Enter your date of birth.</div>
+            </div>
+            <div class="field">
+              <label for="r-gender">Gender</label>
+              <select id="r-gender" required>
+                <option value="" selected disabled>Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Non-binary</option>
+                <option>Prefer not to say</option>
+              </select>
+              <div class="msg">Select an option.</div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-pass">Password</label>
+            <div class="input">
+              <input type="password" id="r-pass" autocomplete="new-password">
+              <button type="button" class="eye" data-for="r-pass" aria-label="Show password">Show</button>
+            </div>
+            <div class="meter" id="r-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="hint" id="r-strength">Use 8 or more characters with letters and numbers.</div>
+            <div class="msg">Password must be at least 8 characters with a letter and a number.</div>
+          </div>
+          <div class="field">
+            <label for="r-conf">Confirm password</label>
+            <div class="input">
+              <input type="password" id="r-conf" autocomplete="new-password">
+              <button type="button" class="eye" data-for="r-conf" aria-label="Show password">Show</button>
+            </div>
+            <div class="msg">Passwords don’t match.</div>
+          </div>
+          <div class="form-error hidden" id="regError" role="alert"></div>
+          <button class="btn" type="submit">Create account</button>
+        </form>
+        <p class="alt">Already have an account? <button type="button" class="linkbtn" data-go="login">Sign in</button></p>
+      </section>
+
+      <!-- Forgot password -->
+      <section id="forgot" class="hidden" aria-label="Reset password">
+        <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <!-- Step 1: email -->
+        <div class="step" data-step="1">
+          <h2>Reset your password</h2>
+          <p class="sub">Enter the email linked to your account and we’ll send you a 6-digit recovery code.</p>
+          <form id="forgotForm" novalidate>
+            <div class="field">
+              <label for="f-email">Email address</label>
+              <input type="email" id="f-email" autocomplete="email" placeholder="name@example.com">
+              <div class="msg">Enter a valid email address.</div>
+            </div>
+            <button class="btn" type="submit">Send recovery code</button>
+          </form>
+          <p class="alt"><button type="button" class="linkbtn" data-go="login">Back to sign in</button></p>
+        </div>
+
+        <!-- Step 2: code -->
+        <div class="step hidden" data-step="2">
+          <h2>Enter your code</h2>
+          <p class="sub">We sent a 6-digit code to <strong id="sentTo"></strong>. It expires in 10 minutes.</p>
+          <div class="notice hidden" id="demoNotice" role="note">
+            Demo mode: no email server is connected, so no email was sent. Your code is <strong id="demoCode"></strong>.
+          </div>
+          <form id="codeForm" novalidate>
+            <div class="field" id="codeField">
+              <label for="c-0">Recovery code</label>
+              <div class="code" id="codeBoxes">
+                <input type="text" id="c-0" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+              </div>
+              <div class="msg" id="codeMsg">Enter the 6-digit code.</div>
+            </div>
+            <button class="btn" type="submit">Verify code</button>
+          </form>
+          <div class="stack">
+            <button type="button" class="linkbtn" id="resend">Resend code</button>
+            <button type="button" class="linkbtn" id="changeEmail">Use a different email</button>
+          </div>
+        </div>
+
+        <!-- Step 3: new password -->
+        <div class="step hidden" data-step="3">
+          <h2>Create a new password</h2>
+          <p class="sub">Choose a password you haven’t used before.</p>
+          <form id="resetForm" novalidate>
+            <div class="field">
+              <label for="n-pass">New password</label>
+              <div class="input">
+                <input type="password" id="n-pass" autocomplete="new-password">
+                <button type="button" class="eye" data-for="n-pass" aria-label="Show password">Show</button>
+              </div>
+              <div class="meter" id="n-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="hint" id="n-strength">Use 8 or more characters with letters and numbers.</div>
+              <div class="msg">Password must be at least 8 characters with a letter and a number.</div>
+            </div>
+            <div class="field">
+              <label for="n-conf">Confirm new password</label>
+              <div class="input">
+                <input type="password" id="n-conf" autocomplete="new-password">
+                <button type="button" class="eye" data-for="n-conf" aria-label="Show password">Show</button>
+              </div>
+              <div class="msg">Passwords don’t match.</div>
+            </div>
+            <button class="btn" type="submit">Reset password</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="done" id="done" role="status">
+        <div class="ok" aria-hidden="true">✓</div>
+        <h2 id="doneTitle"></h2>
+        <p class="sub" id="doneText"></p>
+        <button class="btn" type="button" id="back">Back to sign in</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

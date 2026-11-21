@@ -1,0 +1,126 @@
+/* =====================================================================
+   NetQuest base styles – shared by every app page (dashboard, challenges…)
+   Link this FIRST, then the page's own CSS.
+
+   Breakpoints used everywhere
+     960px  tablet   – wide grids drop to fewer columns
+     768px  mobile   – navbar becomes a menu, single-column layout
+     480px  small    – smallest phones, everything stacks
+   ===================================================================== */
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme: light;
+  --green:#0a9b4a; --green-d:#087a3a; --green-l:#e6f5ec;
+  --bg:#f3f4f5; --surface:#fff; --text:#111; --muted:#5b6168; --line:#d5d9dc;
+  --err:#c4281c; --btn-text:#fff;
+  --display:"Orbitron","Roboto",system-ui,sans-serif;
+  --container:1200px; --gap:20px; --radius:8px; --nav-h:67px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --green:#2fd17a; --green-d:#5be39a; --green-l:#0e2a1b;
+    --bg:#050505; --surface:#111; --text:#f3f4f5; --muted:#9aa1a8; --line:#2c3136;
+    --err:#ff6b5e; --btn-text:#000;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --green:#2fd17a; --green-d:#5be39a; --green-l:#0e2a1b;
+  --bg:#050505; --surface:#111; --text:#f3f4f5; --muted:#9aa1a8; --line:#2c3136;
+  --err:#ff6b5e; --btn-text:#000;
+}
+
+/* ---------- Reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+h1,h2,h3,p{margin:0}
+img,svg,video{max-width:100%}
+a{color:var(--green-d)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* ---------- Layout helpers ---------- */
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,24px)}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.grid{display:grid;gap:var(--gap)}
+.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ---------- Components ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:0;border-radius:28px;font:inherit;font-family:var(--display);font-size:14px;font-weight:700;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn-primary{background:var(--green);color:var(--btn-text)}
+.btn-primary:hover{background:var(--green-d)}
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--text)}
+.btn-outline:hover{background:var(--green-l)}
+.btn-block{width:100%}
+
+/* ---------- Shared navbar (built by js/navbar.js) ---------- */
+.nb{position:sticky;top:0;z-index:50;background:#000;color:#fff;border-bottom:3px solid #2fd17a;padding-top:env(safe-area-inset-top,0px)}
+.nb-in{display:flex;align-items:center;gap:28px;min-height:64px}
+.nb-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.02em;flex:none}
+.nb-logo b{color:#2fd17a;font-weight:800}
+.nb-menu{display:flex;align-items:center;gap:20px;flex:1;min-width:0}
+.nb-links{display:flex;gap:4px;flex:1}
+.nb-links a{color:#b7bcc1;text-decoration:none;font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:.05em;padding:10px 14px;border-bottom:3px solid transparent}
+.nb-links a:hover{color:#fff}
+.nb-links a[aria-current="page"]{color:#fff;border-bottom-color:#2fd17a}
+.nb a:focus-visible,.nb button:focus-visible{outline-color:#2fd17a}
+.nb-user{display:flex;align-items:center;gap:10px;font-size:14px}
+.nb-user[hidden]{display:none}
+.nb-avatar{width:34px;height:34px;border-radius:50%;background:#2fd17a;color:#000;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px;flex:none}
+.nb-name{color:#e6e8ea;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
+.nb-out{color:#2fd17a;text-decoration:none;font-weight:700;margin-left:6px}
+.nb-out:hover{text-decoration:underline}
+
+/* hamburger (hidden on desktop) */
+.nb-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-8px;background:none;border:0;border-radius:6px;cursor:pointer}
+.nb-bars{position:relative;width:22px;height:16px}
+.nb-bars i{position:absolute;left:0;width:100%;height:2.5px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s,top .2s}
+.nb-bars i:nth-child(1){top:0}
+.nb-bars i:nth-child(2){top:6.75px}
+.nb-bars i:nth-child(3){top:13.5px}
+.nb.open .nb-bars i:nth-child(1){top:6.75px;transform:rotate(45deg)}
+.nb.open .nb-bars i:nth-child(2){opacity:0}
+.nb.open .nb-bars i:nth-child(3){top:6.75px;transform:rotate(-45deg)}
+@keyframes nbdrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .cols-3,.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:768px){          /* MOBILE */
+  :root{--nav-h:59px;--gap:16px}
+  .cols-2,.cols-3,.cols-4{grid-template-columns:1fr}
+  .card{padding:20px}
+  .btn{min-height:50px}            /* comfortable tap target */
+
+  .nb-in{min-height:56px;gap:12px;justify-content:space-between}
+  .nb-toggle{display:inline-flex}
+  .nb-menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;
+    padding:6px clamp(16px,4vw,24px) 18px;background:#000;border-bottom:3px solid #2fd17a;
+    max-height:calc(100vh - 60px);overflow-y:auto}
+  .nb.open .nb-menu{display:flex;animation:nbdrop .18s ease-out}
+  .nb-links{flex-direction:column;flex:none}
+  .nb-links a{padding:15px 4px;font-size:14px;border-bottom:1px solid #242424;border-left:3px solid transparent}
+  .nb-links a[aria-current="page"]{border-bottom-color:#242424;border-left-color:#2fd17a;padding-left:12px}
+  .nb-user{padding-top:16px;justify-content:flex-start}
+  .nb-name{max-width:none;flex:1}
+}
+
+@media (max-width:480px){          /* SMALL PHONES */
+  .cols-3,.cols-4{grid-template-columns:1fr}
+  .card{padding:16px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{.nb{display:none}}

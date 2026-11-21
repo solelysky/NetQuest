@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NetQuest – Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div id="site-nav" data-active="dashboard"></div>
+<script src="js/navbar.js"></script>
+
+<main class="page container" id="page">
+  <div class="error hidden" id="error" role="alert">
+    <strong>We couldn’t load your dashboard.</strong>
+    <span>Open this page through your server (for example <code>http://localhost:3000/dashboard.html</code>) and make sure <code>node server.js</code> is running.</span>
+    <button type="button" class="btn btn-primary retry" id="retry">Try again</button>
+  </div>
+
+  <div id="content" class="hidden">
+    <!-- Welcome + level -->
+    <section class="hero" aria-label="Player summary">
+      <div class="hero-main">
+        <p class="eyebrow">Welcome back</p>
+        <h1 id="heroName"></h1>
+        <p class="rank"><span id="rankTitle"></span> &middot; Level <span id="level"></span></p>
+        <div class="xpbar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="100" id="xpBar"><i id="xpFill"></i></div>
+        <p class="xpnote"><span id="xpInto"></span> / <span id="xpNeed"></span> XP to Level <span id="nextLevel"></span></p>
+      </div>
+      <a class="cta" href="challenges.html">Continue Level <span id="nextChallenge"></span></a>
+    </section>
+
+    <!-- Key numbers -->
+    <section class="stats grid cols-4" aria-label="Key stats">
+      <article class="stat">
+        <h2>Total XP</h2>
+        <p class="num" id="statXp">0</p>
+        <p class="sub" id="statXpSub"></p>
+      </article>
+      <article class="stat">
+        <h2>Challenges completed</h2>
+        <p class="num" id="statDone">0</p>
+        <p class="sub" id="statDoneSub"></p>
+      </article>
+      <article class="stat">
+        <h2>Average accuracy</h2>
+        <p class="num" id="statAcc">0%</p>
+        <p class="sub">Across all your attempts</p>
+      </article>
+      <article class="stat">
+        <h2>Stars earned</h2>
+        <p class="num" id="statStars">0</p>
+        <p class="sub">Earn up to 3 per challenge</p>
+      </article>
+    </section>
+
+    <div class="dash-grid">
+      <!-- Topic bars -->
+      <section class="card" aria-labelledby="h-progress">
+        <h2 class="card-title" id="h-progress">Networking progress</h2>
+        <div id="topics" class="topics"></div>
+        <p class="insight" id="insight"></p>
+      </section>
+
+      <!-- Accuracy trend -->
+      <section class="card" aria-labelledby="h-trend">
+        <h2 class="card-title" id="h-trend">Accuracy trend</h2>
+        <p class="muted">Your last attempts, oldest to newest.</p>
+        <div id="trend" class="chart"></div>
+      </section>
+
+      <!-- History -->
+      <section class="card" id="history" aria-labelledby="h-history">
+        <h2 class="card-title" id="h-history">Challenge history</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Level</th><th>Challenge</th><th>Topic</th><th>Result</th><th class="r">XP</th><th class="r">Accuracy</th><th>Date</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Leaderboard -->
+      <section class="card" id="leaderboard" aria-labelledby="h-board">
+        <h2 class="card-title" id="h-board">Leaderboard</h2>
+        <ol class="board" id="board"></ol>
+      </section>
+
+      <!-- Achievements -->
+      <section class="card wide" aria-labelledby="h-ach">
+        <h2 class="card-title" id="h-ach">Achievements <span class="count" id="achCount"></span></h2>
+        <div class="badges" id="badges"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

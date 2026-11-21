@@ -1,0 +1,96 @@
+/* Dashboard-only styles. Tokens, navbar, buttons and cards live in base.css */
+
+.page{padding-block:28px 56px}
+
+/* Hero */
+.hero{background:#000;color:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:var(--gap)}
+.hero-main{flex:1;min-width:260px;max-width:560px}
+.eyebrow{color:#2fd17a;font-weight:700;font-size:14px;margin-bottom:6px}
+.hero h1{font-family:var(--display);font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:.01em;overflow-wrap:anywhere}
+.rank{color:#b7bcc1;margin:8px 0 18px}
+.xpbar{height:12px;border-radius:6px;background:#2a2a2a;overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;background:#2fd17a;border-radius:6px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.xpnote{color:#b7bcc1;font-size:14px;margin-top:8px}
+.cta{background:#2fd17a;color:#000;text-decoration:none;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.04em;padding:16px 28px;border-radius:30px;white-space:nowrap;text-align:center}
+.cta:hover{background:#5be39a}
+.cta:focus-visible{outline-color:#fff}
+
+/* Stat cards */
+.stats{margin-bottom:var(--gap)}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stat h2{font-size:14px;font-weight:500;color:var(--muted)}
+.num{font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weight:800;margin:8px 0 4px;letter-spacing:.01em}
+.sub{font-size:13px;color:var(--muted)}
+
+/* Main grid */
+.dash-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--gap)}
+.card.wide{grid-column:1/-1}
+.card-title{font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:.02em;margin-bottom:18px}
+.card-title .count{font-family:"Roboto",sans-serif;font-size:14px;font-weight:500;color:var(--muted);margin-left:8px}
+.muted{color:var(--muted);font-size:14px;margin:-8px 0 8px}
+
+/* Topic bars */
+.topic{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;align-items:center;gap:14px;margin-bottom:16px}
+.t-name{font-weight:500;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tag{background:var(--text);color:var(--bg);font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}
+.track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.fill{display:block;height:100%;width:0;background:var(--green);border-radius:7px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.pct{font-family:var(--display);font-weight:700;font-size:14px;text-align:right}
+.insight{margin-top:8px;padding:12px 14px;background:var(--green-l);border-left:4px solid var(--green);border-radius:0 4px 4px 0;font-size:14px}
+
+/* Chart */
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:10px;font-family:"Roboto",sans-serif}
+.chart .grid-l{stroke:var(--line);stroke-width:1}
+.chart .line{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .area{fill:var(--green);opacity:.12}
+.chart .dot{fill:var(--surface);stroke:var(--green);stroke-width:2.5}
+
+/* Table */
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th{text-align:left;font-weight:700;color:var(--muted);font-size:12px;padding:0 12px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}
+.pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.pill.ok{background:var(--green-l);color:var(--green-d)}
+.pill.no{border:1.5px solid var(--text);color:var(--text)}
+
+/* Leaderboard */
+.board{list-style:none;margin:0;padding:0}
+.board li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.board li:last-child{border-bottom:0}
+.board .pos{font-family:var(--display);font-weight:800}
+.board .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .xp{font-family:var(--display);font-weight:700;font-size:13px}
+.board li.you{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 4px 4px 0;font-weight:700}
+
+/* Achievements */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.badge{border:1.5px solid var(--green);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px}
+.badge.locked{border:1.5px dashed var(--line);opacity:.65}
+.badge svg{width:36px;height:36px;margin-bottom:4px}
+.badge strong{font-family:var(--display);font-size:13px;letter-spacing:.02em}
+.badge span{font-size:13px;color:var(--muted)}
+
+/* Error */
+.error{background:var(--surface);border:1.5px solid var(--text);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.error code{background:var(--green-l);padding:1px 6px;border-radius:3px}
+.retry{margin-top:6px;min-height:42px;padding:0 22px}
+
+/* ---------- Responsive (same breakpoints as base.css) ---------- */
+@media (max-width:960px){
+  .dash-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){          /* mobile */
+  .page{padding-block:20px 40px}
+  .hero{padding:24px 20px}
+  .cta{width:100%}
+}
+@media (max-width:480px){          /* small phones */
+  .topic{grid-template-columns:minmax(0,1fr) 48px;gap:6px 12px}
+  .t-name{grid-column:1/2;flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+  .pct{grid-column:2;grid-row:1}
+  .track{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.xpbar i,.fill{transition:none}}
