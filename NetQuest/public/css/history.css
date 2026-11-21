@@ -1,0 +1,14 @@
+/* History page only. Tokens, navbar, cards and table styles come from base.css + dashboard.css */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.filters button{min-height:40px;padding:0 18px;border-radius:20px;border:1.5px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:500;cursor:pointer}
+.filters button:hover{background:var(--green-l)}
+.filters button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--btn-text);font-weight:700}
+.summary{color:var(--muted);font-size:14px;margin-bottom:12px}
+.stars{letter-spacing:2px;color:var(--green)}
+.stars .off{color:var(--line)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.pager .btn{min-height:42px;padding:0 20px}
+.pager .btn[disabled]{opacity:.4;cursor:not-allowed}
+.empty{text-align:center;padding:32px 12px;color:var(--muted)}
+.empty a{color:var(--green);font-weight:700}
+@media (max-width:480px){.pager{flex-direction:column}.pager .btn{width:100%}}

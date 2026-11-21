@@ -22,6 +22,7 @@ app.use(session({
 app.use('/api/auth', require('./routes/auth'));               // register, sign in, sign out
 app.use('/api/auth', require('./routes/auth-recovery'));      // forgot password
 app.use('/api/dashboard', require('./routes/dashboard'));     // dashboard data
+app.use('/api/history', require('./routes/history'));         // past attempts
 
 // website files
 app.use(express.static(path.join(__dirname, 'public')));

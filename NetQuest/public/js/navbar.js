@@ -18,7 +18,7 @@
     { key: 'dashboard',   label: 'Dashboard',   href: 'dashboard.html' },
     { key: 'challenges',  label: 'Challenges',  href: 'challenges.html' },
     { key: 'leaderboard', label: 'Leaderboard', href: 'dashboard.html#leaderboard' },
-    { key: 'history',     label: 'History',     href: 'dashboard.html#history' }
+    { key: 'history',     label: 'History',     href: 'history.html' }
   ];
   var SIGN_OUT_URL = 'index.html';
   var MOBILE = window.matchMedia('(max-width: 768px)'); // keep in sync with base.css
