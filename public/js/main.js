@@ -1,6 +1,7 @@
-// =========================
-// NETQUEST - CHALLENGE 1
-// =========================
+
+ // =========================
+ // NETQUEST - CHALLENGE 1
+ // =========================
 
 // Get the input fields
 const ipInput = document.getElementById("ip");
@@ -13,11 +14,6 @@ const resetButton = document.getElementById("reset-answer");
 const feedback = document.getElementById("feedback");
 const xpDisplay = document.getElementById("xp-display");
 
-// Correct answers
-const correctIP = "192.168.1.10";
-const correctMask = "255.255.255.0";
-const correctGateway = "192.168.1.1";
-
 // Original configuration
 const originalIP = "192.168.1.10";
 const originalMask = "255.255.255.0";
@@ -29,85 +25,168 @@ const deduction = 10;
 const minimumXP = 50;
 
 
-// Check an individual field
-function checkField(input, correctAnswer) {
-    const enteredAnswer = input.value.trim();
+// =========================
+// SUBMIT ATTEMPT TO EXPRESS
+// =========================
 
-    // Skip fields that are already correct and locked
-    if (input.disabled) {
-        return true;
+async function submitAttemptToAPI() {
+
+    const answers = {
+        ip: ipInput.value.trim(),
+        mask: maskInput.value.trim(),
+        gateway: gatewayInput.value.trim()
+    };
+
+    const response = await fetch("/api/challenges/1/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: "same-origin",
+        body: JSON.stringify(answers)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.message || "Could not submit your answer.");
     }
 
-    // Correct answer
-    if (enteredAnswer === correctAnswer) {
-        input.style.borderColor = "#00ff88";
-        input.style.boxShadow = "0 0 8px rgba(0, 255, 136, 0.3)";
-        input.disabled = true;
-
-        return true;
-    }
-
-    // Incorrect answer
-    input.style.borderColor = "#ff5555";
-    input.style.boxShadow = "0 0 8px rgba(255, 85, 85, 0.2)";
-
-    return false;
+    return result;
 }
 
 
-// Check Answer button
-checkButton.addEventListener("click", function () {
+// =========================
+// APPLY EXPRESS VALIDATION
+// =========================
 
-    // Check each network configuration field
-    const ipCorrect = checkField(ipInput, correctIP);
-    const maskCorrect = checkField(maskInput, correctMask);
-    const gatewayCorrect = checkField(gatewayInput, correctGateway);
+function applyFieldResults(fieldResults) {
 
-    // All fields are correct
-    if (ipCorrect && maskCorrect && gatewayCorrect) {
+    const fields = [
+        { input: ipInput, result: fieldResults.ip },
+        { input: maskInput, result: fieldResults.mask },
+        { input: gatewayInput, result: fieldResults.gateway }
+    ];
+
+    fields.forEach(field => {
+
+        // Skip fields already locked
+        if (field.input.disabled) {
+            return;
+        }
+
+        if (field.result === true) {
+
+            // Correct field
+            field.input.style.borderColor = "#00ff88";
+            field.input.style.boxShadow =
+                "0 0 8px rgba(0, 255, 136, 0.3)";
+
+            field.input.disabled = true;
+
+        } else {
+
+            // Incorrect field
+            field.input.style.borderColor = "#ff5555";
+            field.input.style.boxShadow =
+                "0 0 8px rgba(255, 85, 85, 0.2)";
+        }
+    });
+}
+
+
+// =========================
+// CHECK ANSWER BUTTON
+// =========================
+
+checkButton.addEventListener("click", async function () {
+
+    // Prevent repeated submissions while waiting for Express
+    checkButton.disabled = true;
+
+    feedback.textContent = "Checking your network configuration...";
+    feedback.style.color = "#ffffff";
+
+    try {
+
+        // Express performs the answer checking
+        const result = await submitAttemptToAPI();
+
+        // Make sure Express returned the expected field results
+        if (
+            !result.fieldResults ||
+            typeof result.correct !== "boolean"
+        ) {
+            throw new Error("Invalid validation response from the server.");
+        }
+
+        // Apply the server's field-by-field results
+        applyFieldResults(result.fieldResults);
+
+        // All fields are correct
+        if (result.correct) {
+
+            feedback.textContent =
+                "CONNECTION RESTORED! +" + currentXP + " XP";
+
+            feedback.style.color = "#00ff88";
+
+            return;
+        }
+
+        // Deduct XP for an unsuccessful attempt
+        currentXP = Math.max(minimumXP, currentXP - deduction);
+
+        // Update XP display
+        xpDisplay.textContent = currentXP + " XP";
+
+        // Identify incorrect fields using Express results
+        const incorrectFields = [];
+
+        if (result.fieldResults.ip === false) {
+            incorrectFields.push("IP Address");
+        }
+
+        if (result.fieldResults.mask === false) {
+            incorrectFields.push("Subnet Mask");
+        }
+
+        if (result.fieldResults.gateway === false) {
+            incorrectFields.push("Default Gateway");
+        }
+
+        // Show feedback
         feedback.textContent =
-            "CONNECTION RESTORED! +" + currentXP + " XP";
+            "Incorrect: " +
+            incorrectFields.join(", ") +
+            ". Try again! Current reward: " +
+            currentXP +
+            " XP.";
 
-        feedback.style.color = "#00ff88";
-        checkButton.disabled = true;
+        feedback.style.color = "#ff5555";
 
-        return;
+        // Allow another attempt
+        checkButton.disabled = false;
+
+    } catch (error) {
+
+        console.error("Challenge 1 submission error:", error);
+
+        feedback.textContent =
+            error.message || "Something went wrong. Please try again.";
+
+        feedback.style.color = "#ff5555";
+
+        // Allow retry if the request fails
+        checkButton.disabled = false;
     }
-
-    // Deduct XP for an unsuccessful attempt
-    currentXP = Math.max(minimumXP, currentXP - deduction);
-
-    // Update the XP display
-    xpDisplay.textContent = currentXP + " XP";
-
-    // Identify incorrect fields
-    const incorrectFields = [];
-
-    if (!ipCorrect) {
-        incorrectFields.push("IP Address");
-    }
-
-    if (!maskCorrect) {
-        incorrectFields.push("Subnet Mask");
-    }
-
-    if (!gatewayCorrect) {
-        incorrectFields.push("Default Gateway");
-    }
-
-    // Show feedback
-    feedback.textContent =
-        "Incorrect: " +
-        incorrectFields.join(", ") +
-        ". Try again! Current reward: " +
-        currentXP +
-        " XP.";
-
-    feedback.style.color = "#ff5555";
 });
 
 
-// Reset button
+// =========================
+// RESET BUTTON
+// =========================
+
 resetButton.addEventListener("click", function () {
 
     // Restore only fields that are not already locked

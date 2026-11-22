@@ -640,3 +640,140 @@ body {
         font-size: 10px;
     }
 }
+
+
+/* =========================
+   CHALLENGE 3 - TOPOLOGY FIX
+   ========================= */
+
+.clash-topology {
+    width: 100%;
+    padding: 12px 0 4px;
+}
+
+/* ROUTER AND SWITCH */
+
+.clash-core {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.clash-link {
+    width: 2px;
+    height: 25px;
+    background-color: #00aa5b;
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* DEVICE CONNECTION BUS */
+
+.clash-bus {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    border-top: 2px solid #00aa5b;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.clash-bus span {
+    margin-top: -9px;
+    padding: 0 10px;
+    background: #0d0f0f;
+    color: #00ff88;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    z-index: 2;
+}
+
+/* FIVE-DEVICE GRID */
+
+.clash-device-grid {
+    position: relative;
+    width: 100%;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* DEVICE CARDS */
+
+.clash-device-card {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+}
+
+/* CONNECTION FROM BUS TO EACH DEVICE */
+
+.clash-device-card::before {
+    content: "";
+    width: 2px;
+    height: 24px;
+
+    background: #00aa5b;
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* DEVICE BOXES */
+
+.clash-device-card .network-device {
+    width: 100%;
+    min-width: 0;
+    min-height: 112px;
+    padding: 12px 6px;
+}
+
+.clash-device-card .network-device small {
+    font-size: 10px;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 768px) {
+
+    .clash-device-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px 8px;
+    }
+
+    .clash-device-card .network-device {
+        min-height: 105px;
+    }
+
+    .clash-config-grid,
+    .clash-input-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .clash-device-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 8px;
+    }
+
+    .clash-device-card .network-device {
+        min-height: 105px;
+        padding: 10px 4px;
+    }
+
+    .clash-device-card .network-device small {
+        font-size: 9px;
+    }
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NetQuest - Challenge 3</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<main class="game-page">
+
+    <!-- CHALLENGE HEADER -->
+    <section class="challenge-header">
+        <div>
+            <p class="challenge-number">CHALLENGE 3</p>
+            <h1>Address Clash</h1>
+            <p class="challenge-topic">IP Addressing</p>
+        </div>
+
+        <div class="xp-box">
+            <span>REWARD</span>
+            <strong id="xp-display">150 XP</strong>
+        </div>
+    </section>
+
+    <!-- NETWORK SUPPORT TICKET -->
+    <section class="ticket-box">
+        <h2>Network Support Ticket #003</h2>
+        <p>
+            Several devices on the local network are experiencing connectivity
+            issues. Inspect the network topology and diagnostic results, identify
+            the affected configurations, and correct the device addresses to
+            restore reliable communication.
+        </p>
+    </section>
+
+    <!-- NETWORK TOPOLOGY -->
+<section class="topology-section">
+    <h2>Network Topology</h2>
+
+    <div class="clash-topology">
+
+        <div class="clash-core">
+
+            <div class="network-device router">
+                <div class="device-icon">◉</div>
+                <span>Router</span>
+                <small>192.168.5.1</small>
+            </div>
+
+            <div class="clash-link"></div>
+
+            <div class="network-device switch">
+                <div class="device-icon">▣</div>
+                <span>Switch</span>
+                <small>Central connection</small>
+            </div>
+
+            <div class="clash-link"></div>
+
+            <div class="clash-bus">
+                <span>DEVICE CONNECTIONS</span>
+            </div>
+
+        </div>
+
+        <div class="clash-device-grid">
+
+            <div class="clash-device-card">
+                <div class="network-device pc">
+                    <div class="device-icon">▰</div>
+                    <span>PC-1</span>
+                    <small>192.168.5.10</small>
+                </div>
+            </div>
+
+            <div class="clash-device-card">
+                <div class="network-device pc">
+                    <div class="device-icon">▰</div>
+                    <span>PC-2</span>
+                    <small>192.168.5.20</small>
+                </div>
+            </div>
+
+            <div class="clash-device-card">
+                <div class="network-device pc">
+                    <div class="device-icon">▰</div>
+                    <span>PC-3</span>
+                    <small>192.168.5.20</small>
+                </div>
+            </div>
+
+            <div class="clash-device-card">
+                <div class="network-device pc">
+                    <div class="device-icon">▰</div>
+                    <span>PC-4</span>
+                    <small>192.168.5.30</small>
+                </div>
+            </div>
+
+            <div class="clash-device-card">
+                <div class="network-device server">
+                    <div class="device-icon">▣</div>
+                    <span>Server</span>
+                    <small>192.168.5.30</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    </section>
+
+    <!-- DIAGNOSTIC RESULTS -->
+    <section class="diagnostic-section">
+        <h2>Diagnostic Results</h2>
+
+        <div class="diagnostic-results" id="diagnostic-results">
+
+            <div class="diagnostic-row failed">
+                <span>
+                    ARP inspection: Multiple MAC addresses detected for
+                    192.168.5.20
+                </span>
+                <strong>REVIEW ✗</strong>
+            </div>
+
+            <div class="diagnostic-row failed">
+                <span>
+                    ARP inspection: Multiple MAC addresses detected for
+                    192.168.5.30
+                </span>
+                <strong>REVIEW ✗</strong>
+            </div>
+
+            <div class="diagnostic-row success">
+                <span>
+                    PC-1 (192.168.5.10): no duplicate address detected
+                </span>
+                <strong>CLEAR ✓</strong>
+            </div>
+
+        </div>
+
+        <p class="clash-diagnostic-note">
+            Review the diagnostic results and compare the reported addresses
+            with the network topology to determine which devices require
+            configuration changes.
+        </p>
+    </section>
+
+    <!-- CURRENT CONFIGURATION -->
+    <section class="current-config-section">
+        <h2>Current Network Configuration</h2>
+
+        <div class="clash-config-grid">
+
+            <div class="clash-config-card">
+                <h3>PC-3</h3>
+
+                <div class="config-row">
+                    <span>IP Address</span>
+                    <strong id="pc3-current-ip">192.168.5.20</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Subnet Mask</span>
+                    <strong>255.255.255.0</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Gateway</span>
+                    <strong>192.168.5.1</strong>
+                </div>
+
+                <p class="clash-warning" id="pc3-warning">
+                    Configuration requires verification.
+                </p>
+            </div>
+
+            <div class="clash-config-card">
+                <h3>Server</h3>
+
+                <div class="config-row">
+                    <span>IP Address</span>
+                    <strong id="server-current-ip">192.168.5.30</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Subnet Mask</span>
+                    <strong>255.255.255.0</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Gateway</span>
+                    <strong>192.168.5.1</strong>
+                </div>
+
+                <p class="clash-warning" id="server-warning">
+                    Configuration requires verification.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PLAYER CONFIGURATION -->
+    <section class="config-section">
+
+        <h2>Resolve the IP Conflicts</h2>
+
+        <p class="config-instruction">
+            Inspect the network information and assign unique IP addresses
+            to the affected devices. Keep both devices in the
+            192.168.5.0/24 network and avoid reusing addresses already
+            assigned to other devices.
+        </p>
+
+        <div class="clash-input-grid">
+
+            <div class="input-group">
+                <label for="pc3-ip">PC-3 — New IP Address</label>
+
+                <input
+                    type="text"
+                    id="pc3-ip"
+                    value="192.168.5.20"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="server-ip">SERVER — New IP Address</label>
+
+                <input
+                    type="text"
+                    id="server-ip"
+                    value="192.168.5.30"
+                    autocomplete="off"
+                >
+            </div>
+
+        </div>
+
+        <div class="game-buttons">
+            <button id="check-answer" type="button">Check Answer</button>
+            <button id="reset-answer" type="button">Reset</button>
+        </div>
+
+        <p id="feedback" aria-live="polite"></p>
+
+    </section>
+
+</main>
+
+<script src="js/challenge3.js"></script>
+
+</body>
+</html>

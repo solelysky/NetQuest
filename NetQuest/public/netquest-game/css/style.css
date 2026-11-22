@@ -1,0 +1,779 @@
+/* =========================
+   NETQUEST - GAME PAGE
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Roboto", Arial, sans-serif;
+    background-color: #080a0a;
+    color: #ffffff;
+}
+
+/* Main Page Layout */
+.game-page {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+
+/* =========================
+   CHALLENGE HEADER
+   ========================= */
+
+.challenge-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #0d0f0f;
+    border: 1px solid #00ff88;
+    border-radius: 0;
+
+    padding: 28px 30px;
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 0 10px rgba(0, 255, 136, 0.15),
+        inset 0 0 25px rgba(0, 255, 136, 0.03);
+}
+
+.challenge-header::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 35%;
+    height: 3px;
+
+    background-color: #00ff88;
+    box-shadow: 0 0 12px #00ff88;
+}
+
+.challenge-number {
+    margin: 0 0 8px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #00ff88;
+}
+
+.challenge-header h1 {
+    margin: 0 0 10px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.challenge-topic {
+    margin: 0;
+    color: #a8a8a8;
+}
+
+
+/* =========================
+   XP DISPLAY
+   ========================= */
+
+.xp-box {
+    min-width: 120px;
+    text-align: center;
+    padding: 14px 20px;
+
+    border: 1px solid #00ff88;
+    background-color: #080a0a;
+
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.1);
+}
+
+.xp-box span,
+.xp-box strong {
+    display: block;
+}
+
+.xp-box span {
+    font-family: "Orbitron", sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #999999;
+}
+
+.xp-box strong {
+    margin-top: 6px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 20px;
+    color: #00ff88;
+}
+
+
+/* =========================
+   NETWORK SUPPORT TICKET
+   ========================= */
+
+.ticket-box {
+    position: relative;
+
+    background-color: #0d0f0f;
+    border: 1px solid #353535;
+    border-left: 4px solid #00ff88;
+
+    padding: 30px;
+    margin-bottom: 25px;
+
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.06);
+}
+
+.ticket-box::before {
+    content: "SYSTEM TICKET // ACTIVE";
+    position: absolute;
+    top: -11px;
+    right: 20px;
+
+    padding: 4px 10px;
+    background-color: #00ff88;
+    color: #000000;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.ticket-box h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #00ff88;
+}
+
+.ticket-box p {
+    margin-bottom: 0;
+    color: #c7c7c7;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   NETWORK TOPOLOGY
+   ========================= */
+
+.topology-section {
+    background-color: #0d0f0f;
+    border: 1px solid #353535;
+    border-top: 2px solid #00ff88;
+
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.topology-section h2,
+.config-section h2,
+.diagnostic-section h2,
+.current-config-section h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 17px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.network-topology {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+/* Network device boxes */
+.network-device {
+    width: 165px;
+    min-height: 115px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 16px;
+
+    border: 1px solid #3b3b3b;
+    background-color: #080a0a;
+}
+
+.network-device span,
+.network-device small {
+    display: block;
+}
+
+.network-device span {
+    margin-top: 3px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.device-icon {
+    margin-bottom: 8px;
+    font-size: 28px;
+    color: #00ff88;
+}
+
+.network-device small {
+    margin-top: 7px;
+    color: #888888;
+    font-size: 11px;
+}
+
+/* Router to Switch connection */
+.vertical-line {
+    width: 2px;
+    height: 40px;
+
+    background-color: #00aa5b;
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* Device network branch */
+.pc-network {
+    position: relative;
+    width: 430px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 35px;
+}
+
+/* Horizontal branch */
+.branch-line {
+    position: relative;
+
+    width: 267px;
+    height: 2px;
+
+    background-color: #00aa5b;
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* Vertical line connecting Switch to branch */
+.branch-line::before {
+    content: "";
+    position: absolute;
+
+    width: 2px;
+    height: 35px;
+
+    left: 50%;
+    top: -35px;
+    transform: translateX(-50%);
+
+    background-color: #00aa5b;
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* Device row */
+.pc-connection-row {
+    width: 430px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Individual device connection */
+.pc-connection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Lines from branch to each device */
+.pc-line {
+    width: 2px;
+    height: 40px;
+
+    background-color: #00aa5b;
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* Highlight PC-1 as the problem device */
+.problem-device {
+    border-color: #00ff88;
+
+    box-shadow:
+        0 0 12px rgba(0, 255, 136, 0.15),
+        inset 0 0 12px rgba(0, 255, 136, 0.03);
+}
+
+.problem-device small {
+    color: #00ff88;
+}
+
+
+/* =========================
+   THREE-DEVICE TOPOLOGY
+   ========================= */
+
+.three-device-network {
+    width: 600px;
+}
+
+.three-device-network .branch-line {
+    width: 437px;
+}
+
+.three-device-row {
+    width: 600px;
+}
+
+
+/* =========================
+   DIAGNOSTIC RESULTS
+   ========================= */
+
+.diagnostic-section {
+    background-color: #0d0f0f;
+    border: 1px solid #353535;
+    border-top: 2px solid #00ff88;
+
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.diagnostic-results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.diagnostic-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 18px;
+
+    border: 1px solid #353535;
+    background-color: #080a0a;
+
+    font-size: 14px;
+}
+
+.diagnostic-row strong {
+    font-family: "Orbitron", sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.diagnostic-row.success strong {
+    color: #00ff88;
+}
+
+.diagnostic-row.failed strong {
+    color: #ff5555;
+}
+
+
+/* =========================
+   CURRENT CONFIGURATION
+   ========================= */
+
+.current-config-section {
+    background-color: #0d0f0f;
+    border: 1px solid #353535;
+    border-top: 2px solid #00ff88;
+
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.config-info {
+    border: 1px solid #353535;
+}
+
+.config-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 18px;
+
+    background-color: #080a0a;
+    border-bottom: 1px solid #353535;
+}
+
+.config-row:last-child {
+    border-bottom: none;
+}
+
+.config-row span {
+    color: #c7c7c7;
+    font-size: 14px;
+}
+
+.config-row strong {
+    font-family: "Orbitron", sans-serif;
+    font-size: 12px;
+    color: #00ff88;
+}
+
+
+/* =========================
+   NETWORK CONFIGURATION
+   ========================= */
+
+.config-section {
+    background-color: #0d0f0f;
+    border: 1px solid #353535;
+    border-bottom: 2px solid #00ff88;
+
+    padding: 30px;
+}
+
+.config-instruction {
+    margin-top: -10px;
+    margin-bottom: 22px;
+    color: #a8a8a8;
+    line-height: 1.6;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #d0d0d0;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid #3a3a3a;
+    background-color: #080a0a;
+    color: #ffffff;
+
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 15px;
+
+    transition: 0.2s;
+}
+
+.input-group input::placeholder {
+    color: #666666;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #00ff88;
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.15);
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.game-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.game-buttons button {
+    padding: 13px 22px;
+
+    border-radius: 0;
+    cursor: pointer;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    transition: 0.2s;
+}
+
+#check-answer {
+    border: 1px solid #00ff88;
+    background-color: #00ff88;
+    color: #000000;
+}
+
+#check-answer:hover {
+    background-color: #00cc6d;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+}
+
+#check-answer:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#reset-answer {
+    border: 1px solid #555555;
+    background-color: transparent;
+    color: #ffffff;
+}
+
+#reset-answer:hover {
+    border-color: #00ff88;
+    color: #00ff88;
+}
+
+
+/* =========================
+   JAVASCRIPT FEEDBACK
+   ========================= */
+
+#feedback {
+    margin-top: 20px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+   ========================= */
+
+@media (max-width: 650px) {
+
+    .game-page {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .challenge-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .xp-box {
+        width: 100%;
+    }
+
+    .topology-section,
+    .config-section,
+    .ticket-box,
+    .diagnostic-section,
+    .current-config-section {
+        padding: 22px 18px;
+    }
+
+    /* Standard two-device topology */
+    .pc-network,
+    .pc-connection-row {
+        width: 260px;
+    }
+
+    /* Three-device topology */
+    .three-device-network,
+    .three-device-row {
+        width: 100%;
+    }
+
+    .three-device-network .branch-line {
+        width: 80%;
+    }
+
+    .three-device-row {
+        gap: 8px;
+    }
+
+    .three-device-row .network-device {
+        width: 30%;
+        min-height: 105px;
+        padding: 10px 5px;
+    }
+
+    .network-device {
+        width: 115px;
+        min-height: 105px;
+        padding: 12px 8px;
+    }
+
+    .device-icon {
+        font-size: 24px;
+    }
+
+    .network-device span {
+        font-size: 10px;
+    }
+
+    .network-device small {
+        font-size: 9px;
+    }
+
+    .diagnostic-row,
+    .config-row {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .diagnostic-row strong {
+        font-size: 8px;
+    }
+
+    .config-row strong {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================
+   CHALLENGE 3 - TOPOLOGY FIX
+   ========================= */
+
+.clash-topology {
+    width: 100%;
+    padding: 12px 0 4px;
+}
+
+/* ROUTER AND SWITCH */
+
+.clash-core {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.clash-link {
+    width: 2px;
+    height: 25px;
+    background-color: #00aa5b;
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* DEVICE CONNECTION BUS */
+
+.clash-bus {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    border-top: 2px solid #00aa5b;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.clash-bus span {
+    margin-top: -9px;
+    padding: 0 10px;
+    background: #0d0f0f;
+    color: #00ff88;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    z-index: 2;
+}
+
+/* FIVE-DEVICE GRID */
+
+.clash-device-grid {
+    position: relative;
+    width: 100%;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* DEVICE CARDS */
+
+.clash-device-card {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+}
+
+/* CONNECTION FROM BUS TO EACH DEVICE */
+
+.clash-device-card::before {
+    content: "";
+    width: 2px;
+    height: 24px;
+
+    background: #00aa5b;
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* DEVICE BOXES */
+
+.clash-device-card .network-device {
+    width: 100%;
+    min-width: 0;
+    min-height: 112px;
+    padding: 12px 6px;
+}
+
+.clash-device-card .network-device small {
+    font-size: 10px;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 768px) {
+
+    .clash-device-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px 8px;
+    }
+
+    .clash-device-card .network-device {
+        min-height: 105px;
+    }
+
+    .clash-config-grid,
+    .clash-input-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .clash-device-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 8px;
+    }
+
+    .clash-device-card .network-device {
+        min-height: 105px;
+        padding: 10px 4px;
+    }
+
+    .clash-device-card .network-device small {
+        font-size: 9px;
+    }
+}
