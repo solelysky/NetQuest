@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NetQuest - Challenge 5</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<main class="game-page">
+
+    <!-- CHALLENGE HEADER -->
+    <section class="challenge-header">
+        <div>
+            <p class="challenge-number">CHALLENGE 5</p>
+            <h1>No Address Given</h1>
+            <p class="challenge-topic">DHCP Configuration</p>
+        </div>
+
+        <div class="xp-box">
+            <span>REWARD</span>
+            <strong id="xp-display">200 XP</strong>
+        </div>
+    </section>
+
+
+    <!-- NETWORK SUPPORT TICKET -->
+    <section class="ticket-box">
+        <h2>Network Support Ticket #005</h2>
+
+        <p>
+            Several office computers are unable to obtain valid IP addresses
+            automatically. Investigate the DHCP configuration on R1, identify
+            the problems, and restore automatic IP address assignment across
+            the office network.
+        </p>
+    </section>
+
+
+    <!-- NETWORK TOPOLOGY -->
+    <section class="topology-section">
+        <h2>Network Topology</h2>
+
+        <div class="dhcp-topology">
+
+            <!-- ROUTER -->
+            <div class="dhcp-router-container">
+                <div class="network-device router">
+                    <div class="device-icon">◉</div>
+                    <span>R1</span>
+                    <small>192.168.50.1</small>
+                </div>
+
+                <span class="dhcp-device-label">DHCP SERVER / DEFAULT GATEWAY</span>
+            </div>
+
+            <div class="dhcp-link"></div>
+
+            <!-- SWITCH -->
+            <div class="network-device switch">
+                <div class="device-icon">▣</div>
+                <span>SW1</span>
+                <small>Central Switch</small>
+            </div>
+
+            <div class="dhcp-link"></div>
+
+            <!-- CONNECTION BUS -->
+            <div class="dhcp-bus">
+                <span>OFFICE CLIENT CONNECTIONS</span>
+            </div>
+
+            <!-- CLIENT DEVICES -->
+            <div class="dhcp-client-grid">
+
+                <div class="dhcp-client-card" id="topology-pc1">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-01</span>
+                        <small id="topology-ip-pc1">No IP Address</small>
+                    </div>
+                    <span class="device-status conflict" id="topology-status-pc1">
+                        NO DHCP LEASE
+                    </span>
+                </div>
+
+                <div class="dhcp-client-card" id="topology-pc2">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-02</span>
+                        <small id="topology-ip-pc2">No IP Address</small>
+                    </div>
+                    <span class="device-status conflict" id="topology-status-pc2">
+                        NO DHCP LEASE
+                    </span>
+                </div>
+
+                <div class="dhcp-client-card" id="topology-pc3">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-03</span>
+                        <small id="topology-ip-pc3">No IP Address</small>
+                    </div>
+                    <span class="device-status conflict" id="topology-status-pc3">
+                        NO DHCP LEASE
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- NETWORK INFORMATION -->
+    <section class="dhcp-info-section">
+        <h2>Network Information</h2>
+
+        <div class="dhcp-info-grid">
+
+            <div class="dhcp-info-card">
+                <span>NETWORK</span>
+                <strong>192.168.50.0/24</strong>
+            </div>
+
+            <div class="dhcp-info-card">
+                <span>SUBNET MASK</span>
+                <strong>255.255.255.0</strong>
+            </div>
+
+            <div class="dhcp-info-card">
+                <span>DEFAULT GATEWAY</span>
+                <strong>192.168.50.1</strong>
+            </div>
+
+            <div class="dhcp-info-card">
+                <span>DHCP POOL</span>
+                <strong>OFFICE</strong>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DHCP LEASE MONITOR -->
+    <section class="dhcp-lease-section">
+        <div class="dhcp-section-heading">
+            <div>
+                <h2>DHCP Lease Monitor</h2>
+                <p>Live status of office client address assignments</p>
+            </div>
+
+            <span class="dhcp-monitor-status" id="dhcp-server-status">
+                SERVER NOT READY
+            </span>
+        </div>
+
+        <div class="dhcp-lease-table-wrapper">
+            <table class="dhcp-lease-table">
+                <thead>
+                    <tr>
+                        <th>DEVICE</th>
+                        <th>IP ADDRESS</th>
+                        <th>DEFAULT GATEWAY</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr id="lease-pc1">
+                        <td>PC-01</td>
+                        <td id="lease-ip-pc1">---</td>
+                        <td id="lease-gateway-pc1">---</td>
+                        <td>
+                            <span class="lease-status pending" id="lease-status-pc1">
+                                NO LEASE
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr id="lease-pc2">
+                        <td>PC-02</td>
+                        <td id="lease-ip-pc2">---</td>
+                        <td id="lease-gateway-pc2">---</td>
+                        <td>
+                            <span class="lease-status pending" id="lease-status-pc2">
+                                NO LEASE
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr id="lease-pc3">
+                        <td>PC-03</td>
+                        <td id="lease-ip-pc3">---</td>
+                        <td id="lease-gateway-pc3">---</td>
+                        <td>
+                            <span class="lease-status pending" id="lease-status-pc3">
+                                NO LEASE
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- TERMINAL SECTION -->
+    <section class="dhcp-terminal-section">
+
+        <div class="dhcp-terminal-toolbar">
+            <div>
+                <h2>Network Terminal</h2>
+                <p>Inspect and configure network devices</p>
+            </div>
+
+            <div class="dhcp-device-selector">
+                <label for="device-select">SELECT DEVICE</label>
+
+                <select id="device-select">
+                    <option value="R1">R1 - Router</option>
+                    <option value="PC-01">PC-01</option>
+                    <option value="PC-02">PC-02</option>
+                    <option value="PC-03">PC-03</option>
+                </select>
+            </div>
+        </div>
+
+
+        <!-- TERMINAL WINDOW -->
+        <div class="dhcp-terminal">
+
+            <div class="dhcp-terminal-header">
+                <div class="terminal-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <span id="terminal-device-name">R1 - ROUTER TERMINAL</span>
+
+                <span class="terminal-status">ONLINE</span>
+            </div>
+
+            <div class="dhcp-terminal-output" id="terminal-output">
+                <p>NetQuest Network Terminal v1.0</p>
+                <p>Device: R1</p>
+                <p>Type a command to begin troubleshooting.</p>
+                <p>------------------------------------------------</p>
+                <p>R1&gt;</p>
+            </div>
+
+            <div class="dhcp-terminal-input">
+
+                <span id="terminal-prompt">R1&gt;</span>
+
+                <input
+                    type="text"
+                    id="command-input"
+                    placeholder="Enter command..."
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <button id="execute-command" type="button">
+                    EXECUTE
+                </button>
+
+            </div>
+
+            <div class="dhcp-terminal-actions">
+                <button id="clear-terminal" type="button">
+                    CLEAR TERMINAL
+                </button>
+            </div>
+
+            <div id="terminal-feedback" class="terminal-feedback"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TROUBLESHOOTING PROGRESS -->
+    <section class="dhcp-progress-section">
+        <h2>Troubleshooting Progress</h2>
+
+        <div class="dhcp-progress-grid">
+
+            <div class="dhcp-progress-card" id="network-progress">
+                <span>DHCP NETWORK</span>
+                <strong id="network-progress-status">NOT FIXED</strong>
+            </div>
+
+            <div class="dhcp-progress-card" id="gateway-progress">
+                <span>DEFAULT GATEWAY</span>
+                <strong id="gateway-progress-status">NOT FIXED</strong>
+            </div>
+
+            <div class="dhcp-progress-card" id="lease-progress">
+                <span>DHCP LEASES</span>
+                <strong id="lease-progress-status">0 / 3 VERIFIED</strong>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CHALLENGE CONTROLS -->
+    <section class="challenge-controls">
+
+        <button id="check-answer" type="button">
+            CHECK ANSWER
+        </button>
+
+        <button id="reset-answer" type="button">
+            RESET ANSWER
+        </button>
+
+        <div id="feedback" class="challenge-feedback"></div>
+
+    </section>
+
+</main>
+
+<script src="js/challenge5.js"></script>
+
+</body>
+</html>

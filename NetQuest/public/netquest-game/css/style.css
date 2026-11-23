@@ -1157,3 +1157,605 @@ body {
         align-items: flex-start;
     }
 }
+
+
+/* =========================================
+   CHALLENGE 5 — DHCP CONFIGURATION
+========================================= */
+
+/* GENERAL SECTION STYLING */
+
+.dhcp-info-section,
+.dhcp-lease-section,
+.dhcp-terminal-section,
+.dhcp-progress-section {
+    margin-top: 25px;
+    padding: 28px;
+    background: #0b110e;
+    border: 1px solid #245638;
+    border-top: 2px solid #39ff88;
+    color: #fff;
+}
+
+.dhcp-info-section h2,
+.dhcp-lease-section h2,
+.dhcp-terminal-section h2,
+.dhcp-progress-section h2 {
+    margin: 0 0 20px;
+    color: #39ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* NETWORK TOPOLOGY */
+
+.dhcp-topology {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 15px 0;
+}
+
+.dhcp-router-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dhcp-device-label {
+    margin-top: 12px;
+    color: #39ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.dhcp-link {
+    width: 3px;
+    height: 35px;
+    background: #39ff88;
+    box-shadow: 0 0 10px rgba(57, 255, 136, 0.4);
+}
+
+.dhcp-bus {
+    position: relative;
+    width: 75%;
+    height: 30px;
+    border-top: 2px solid #39ff88;
+    display: flex;
+    justify-content: center;
+}
+
+.dhcp-bus span {
+    position: relative;
+    top: -9px;
+    padding: 0 12px;
+    background: #0d0f0f;
+    color: #39ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dhcp-client-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 85%;
+}
+
+.dhcp-client-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.dhcp-client-card::before {
+    content: "";
+    width: 2px;
+    height: 28px;
+    background: #39ff88;
+    box-shadow: 0 0 8px rgba(57, 255, 136, 0.35);
+}
+
+.dhcp-client-card .network-device {
+    width: 100%;
+    min-height: 115px;
+    border-color: #245638;
+}
+
+.dhcp-client-card .network-device small {
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.device-status {
+    margin-top: 12px;
+    padding: 6px 9px;
+    border: 1px solid #713b3b;
+    background: rgba(255, 75, 75, 0.08);
+    color: #ff7777;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.device-status.success {
+    border-color: #245638;
+    background: rgba(57, 255, 136, 0.08);
+    color: #39ff88;
+}
+
+/* NETWORK INFORMATION CARDS */
+
+.dhcp-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dhcp-info-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 105px;
+    padding: 16px;
+    background: #080a0a;
+    border: 1px solid #245638;
+}
+
+.dhcp-info-card span,
+.dhcp-progress-card span {
+    color: #91a99a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dhcp-info-card strong {
+    color: #39ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* DHCP LEASE MONITOR */
+
+.dhcp-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dhcp-section-heading h2 {
+    margin-bottom: 8px;
+}
+
+.dhcp-section-heading p,
+.dhcp-terminal-toolbar p {
+    margin: 0;
+    color: #91a99a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dhcp-monitor-status {
+    padding: 8px 12px;
+    border: 1px solid #713b3b;
+    background: rgba(255, 75, 75, 0.08);
+    color: #ff7777;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.dhcp-monitor-status.ready {
+    border-color: #245638;
+    background: rgba(57, 255, 136, 0.08);
+    color: #39ff88;
+}
+
+.dhcp-lease-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dhcp-lease-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 570px;
+    background: #080a0a;
+}
+
+.dhcp-lease-table th {
+    padding: 14px 12px;
+    background: #101b14;
+    border-bottom: 1px solid #245638;
+    color: #39ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+.dhcp-lease-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #1b3826;
+    color: #d5e3d9;
+    font-size: 12px;
+}
+
+.dhcp-lease-table tr:last-child td {
+    border-bottom: none;
+}
+
+.dhcp-lease-table td:nth-child(2),
+.dhcp-lease-table td:nth-child(3) {
+    font-family: Consolas, monospace;
+    color: #39ff88;
+}
+
+.lease-status {
+    display: inline-block;
+    padding: 5px 8px;
+    border: 1px solid #713b3b;
+    color: #ff7777;
+    background: rgba(255, 75, 75, 0.08);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.lease-status.verified {
+    border-color: #245638;
+    color: #39ff88;
+    background: rgba(57, 255, 136, 0.08);
+}
+
+/* NETWORK TERMINAL */
+
+.dhcp-terminal-section {
+    border-top-color: #39ff88;
+}
+
+.dhcp-terminal-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.dhcp-terminal-toolbar h2 {
+    margin-bottom: 8px;
+}
+
+.dhcp-device-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 180px;
+}
+
+.dhcp-device-selector label {
+    color: #91a99a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dhcp-device-selector select {
+    width: 100%;
+    padding: 11px;
+    background: #080a0a;
+    border: 1px solid #245638;
+    color: #39ff88;
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+.dhcp-device-selector select:focus {
+    border-color: #39ff88;
+    box-shadow: 0 0 8px rgba(57, 255, 136, 0.2);
+}
+
+.dhcp-terminal {
+    overflow: hidden;
+    background: #030704;
+    border: 1px solid #245638;
+    box-shadow: 0 0 15px rgba(57, 255, 136, 0.06);
+}
+
+.dhcp-terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    background: #101b14;
+    border-bottom: 1px solid #245638;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.terminal-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #39ff88;
+}
+
+.terminal-dots span:nth-child(1) {
+    background: #ff6262;
+}
+
+.terminal-dots span:nth-child(2) {
+    background: #ffc857;
+}
+
+.terminal-dots span:nth-child(3) {
+    background: #39ff88;
+}
+
+.dhcp-terminal-output {
+    min-height: 230px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 18px;
+    color: #39ff88;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.dhcp-terminal-output p {
+    margin: 0 0 5px;
+}
+
+.dhcp-terminal-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border-top: 1px solid #245638;
+}
+
+.dhcp-terminal-input > span {
+    color: #39ff88;
+    font-family: Consolas, monospace;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.dhcp-terminal-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #245638;
+    background: #080a0a;
+    color: #39ff88;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.dhcp-terminal-input input:focus {
+    outline: none;
+    border-color: #39ff88;
+    box-shadow: 0 0 8px rgba(57, 255, 136, 0.15);
+}
+
+.dhcp-terminal-input input::placeholder {
+    color: #60776a;
+}
+
+.dhcp-terminal-input button,
+.dhcp-terminal-actions button {
+    padding: 10px 15px;
+    border: 1px solid #39ff88;
+    background: #39ff88;
+    color: #061009;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.2s ease;
+}
+
+.dhcp-terminal-input button:hover,
+.dhcp-terminal-actions button:hover {
+    background: #b8ffc9;
+    box-shadow: 0 0 12px rgba(57, 255, 136, 0.3);
+}
+
+.dhcp-terminal-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 13px 13px;
+}
+
+.dhcp-terminal-actions button {
+    background: #101b14;
+    color: #39ff88;
+    border-color: #245638;
+}
+
+.terminal-feedback {
+    padding: 0 15px 12px;
+    color: #39ff88;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+
+/* TROUBLESHOOTING PROGRESS */
+
+.dhcp-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dhcp-progress-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+    padding: 18px;
+    background: #080a0a;
+    border: 1px solid #245638;
+}
+
+.dhcp-progress-card strong {
+    color: #ff7777;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+}
+
+.dhcp-progress-card strong.resolved {
+    color: #39ff88;
+}
+
+/* CHALLENGE CONTROLS */
+
+.challenge-controls {
+    margin-top: 25px;
+    padding: 25px;
+    background: #0b110e;
+    border: 1px solid #245638;
+    border-bottom: 2px solid #39ff88;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .dhcp-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dhcp-client-grid {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .dhcp-client-card .network-device {
+        padding: 10px 5px;
+    }
+
+    .dhcp-terminal-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dhcp-device-selector {
+        width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+    .dhcp-info-section,
+    .dhcp-lease-section,
+    .dhcp-terminal-section,
+    .dhcp-progress-section {
+        padding: 20px 15px;
+    }
+
+    .dhcp-client-grid {
+        gap: 8px;
+    }
+
+    .dhcp-client-card .network-device {
+        min-height: 100px;
+        padding: 8px 3px;
+    }
+
+    .dhcp-client-card .network-device span {
+        font-size: 9px;
+    }
+
+    .dhcp-client-card .network-device small {
+        font-size: 8px;
+    }
+
+    .dhcp-bus {
+        width: 90%;
+    }
+
+    .dhcp-bus span {
+        font-size: 7px;
+    }
+
+    .dhcp-info-grid {
+        gap: 8px;
+    }
+
+    .dhcp-info-card {
+        min-height: 90px;
+        padding: 12px;
+    }
+
+    .dhcp-info-card strong {
+        font-size: 10px;
+    }
+
+    .dhcp-progress-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dhcp-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dhcp-terminal-input {
+        flex-wrap: wrap;
+    }
+
+    .dhcp-terminal-input input {
+        order: 2;
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .dhcp-terminal-input button {
+        order: 3;
+    }
+
+    .dhcp-terminal-header {
+        font-size: 8px;
+    }
+}
+
+/* =========================================
+   CHALLENGE 5 — BUTTON FONT CONSISTENCY
+========================================= */
+
+.challenge-controls button {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}

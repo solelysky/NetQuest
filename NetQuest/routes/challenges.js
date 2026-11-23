@@ -220,81 +220,200 @@ function validateChallenge4(answers) {
 
 
 // ======================================
+// CHALLENGE 5 VALIDATION
+// No Address Given — DHCP Configuration
+// ======================================
+
+function validateChallenge5(answers) {
+
+    const correctConfig = {
+        network: '192.168.50.0',
+        subnetMask: '255.255.255.0',
+        defaultRouter: '192.168.50.1'
+    };
+
+    const expectedClients = {
+        pc1IP: '192.168.50.21',
+        pc2IP: '192.168.50.22',
+        pc3IP: '192.168.50.23'
+    };
+
+    return {
+
+        network:
+            answers.network === correctConfig.network,
+
+        subnetMask:
+            answers.subnetMask === correctConfig.subnetMask,
+
+        defaultRouter:
+            answers.defaultRouter === correctConfig.defaultRouter,
+
+        pc1IP:
+            answers.pc1IP === expectedClients.pc1IP,
+
+        pc1Gateway:
+            answers.pc1Gateway === correctConfig.defaultRouter,
+
+        pc2IP:
+            answers.pc2IP === expectedClients.pc2IP,
+
+        pc2Gateway:
+            answers.pc2Gateway === correctConfig.defaultRouter,
+
+        pc3IP:
+            answers.pc3IP === expectedClients.pc3IP,
+
+        pc3Gateway:
+            answers.pc3Gateway === correctConfig.defaultRouter
+
+    };
+}
+
+
+// ======================================
 // SUBMIT CHALLENGE
 // ======================================
 
 router.post('/:id/submit', async (req, res) => {
+
     const userId = req.session && req.session.userId;
     const challengeId = Number(req.params.id);
 
-    // Require login
+    // REQUIRE LOGIN
     if (!userId) {
         return res.status(401).json({
             message: 'Please sign in.'
         });
     }
 
-    // Validate challenge ID
+    // VALIDATE CHALLENGE ID
     if (!Number.isInteger(challengeId) || challengeId < 1) {
         return res.status(400).json({
             message: 'Invalid challenge ID.'
         });
     }
 
-    // Allow Challenges 1–4
-    if (![1, 2, 3, 4].includes(challengeId)) {
+    // ALLOW CHALLENGES 1–5
+    if (![1, 2, 3, 4, 5].includes(challengeId)) {
         return res.status(400).json({
             message: 'Validation for this challenge is not available yet.'
         });
     }
 
     const body = req.body || {};
+
+    // SUPPORT BOTH DIRECT FIELDS AND { answers: {...} }
+    const payload =
+        body.answers &&
+        typeof body.answers === 'object' &&
+        !Array.isArray(body.answers)
+            ? body.answers
+            : body;
+
     const answers = {};
 
+
     // ----------------------------------
-    // Validate submitted fields
+    // CHALLENGE 4 SUBMISSION
     // ----------------------------------
 
     if (challengeId === 4) {
 
         if (
-            !Number.isInteger(body.accessVlan) ||
-            !Array.isArray(body.trunkAllowedVlans) ||
-            !body.trunkAllowedVlans.every(Number.isInteger) ||
-            !Number.isInteger(body.mistakes) ||
-            body.mistakes < 0
+            !Number.isInteger(payload.accessVlan) ||
+            !Array.isArray(payload.trunkAllowedVlans) ||
+            !payload.trunkAllowedVlans.every(Number.isInteger) ||
+            !Number.isInteger(payload.mistakes) ||
+            payload.mistakes < 0
         ) {
             return res.status(400).json({
                 message: 'Invalid Challenge 4 submission.'
             });
         }
 
-        answers.accessVlan = body.accessVlan;
-        answers.trunkAllowedVlans = body.trunkAllowedVlans;
-        answers.mistakes = body.mistakes;
+        answers.accessVlan = payload.accessVlan;
+        answers.trunkAllowedVlans = payload.trunkAllowedVlans;
+        answers.mistakes = payload.mistakes;
 
-    } else {
+    }
 
-        const requiredFields = challengeId === 3
-            ? ['pc3IP', 'serverIP']
-            : ['ip', 'mask', 'gateway'];
+
+    // ----------------------------------
+    // CHALLENGE 5 SUBMISSION
+    // ----------------------------------
+
+    else if (challengeId === 5) {
+
+        const requiredFields = [
+            'network',
+            'subnetMask',
+            'defaultRouter',
+            'pc1IP',
+            'pc1Gateway',
+            'pc2IP',
+            'pc2Gateway',
+            'pc3IP',
+            'pc3Gateway'
+        ];
 
         for (const field of requiredFields) {
+
             if (
-                typeof body[field] !== 'string' ||
-                body[field].trim() === ''
+                typeof payload[field] !== 'string' ||
+                payload[field].trim() === ''
             ) {
                 return res.status(400).json({
                     message: `Please provide a valid ${field} value.`
                 });
             }
 
-            answers[field] = body[field].trim();
+            answers[field] = payload[field].trim();
+        }
+
+        if (
+            !Number.isInteger(payload.mistakes) ||
+            payload.mistakes < 0
+        ) {
+            return res.status(400).json({
+                message: 'Invalid Challenge 5 mistake count.'
+            });
+        }
+
+        answers.mistakes = payload.mistakes;
+
+    }
+
+
+    // ----------------------------------
+    // CHALLENGES 1–3 SUBMISSION
+    // ----------------------------------
+
+    else {
+
+        const requiredFields = challengeId === 3
+            ? ['pc3IP', 'serverIP']
+            : ['ip', 'mask', 'gateway'];
+
+        for (const field of requiredFields) {
+
+            if (
+                typeof payload[field] !== 'string' ||
+                payload[field].trim() === ''
+            ) {
+                return res.status(400).json({
+                    message: `Please provide a valid ${field} value.`
+                });
+            }
+
+            answers[field] = payload[field].trim();
         }
     }
 
+
     try {
-        // Confirm challenge exists
+
+        // CONFIRM CHALLENGE EXISTS
         const [[challenge]] = await db.query(
             'SELECT id FROM challenges WHERE id = ?',
             [challengeId]
@@ -306,24 +425,32 @@ router.post('/:id/submit', async (req, res) => {
             });
         }
 
+
         // ----------------------------------
-        // Run appropriate validator
+        // RUN APPROPRIATE VALIDATOR
         // ----------------------------------
 
         let fieldResults;
 
         if (challengeId === 1) {
             fieldResults = validateChallenge1(answers);
+
         } else if (challengeId === 2) {
             fieldResults = validateChallenge2(answers);
+
         } else if (challengeId === 3) {
             fieldResults = validateChallenge3(answers);
-        } else {
+
+        } else if (challengeId === 4) {
             fieldResults = validateChallenge4(answers);
+
+        } else {
+            fieldResults = validateChallenge5(answers);
         }
 
+
         // ----------------------------------
-        // Calculate accuracy
+        // CALCULATE ACCURACY
         // ----------------------------------
 
         const totalFields = Object.keys(fieldResults).length;
@@ -335,23 +462,40 @@ router.post('/:id/submit', async (req, res) => {
 
         let accuracy;
 
+
         if (challengeId === 4) {
 
-            // Challenge 4 starts at 150 XP.
-            // Each incorrect command deducts 10 XP.
-            // Remaining XP cannot fall below 50.
+            // CHALLENGE 4:
+            // 150 STARTING XP
+            // 10 XP PENALTY
+            // 50 XP MINIMUM
 
             const remainingXP = Math.max(
                 50,
                 150 - (Math.min(answers.mistakes, 10) * 10)
             );
 
-            // Accuracy reflects both configuration correctness
-            // and the player's remaining XP.
-
             accuracy = Math.round(
                 (correctFields / totalFields) *
                 (remainingXP / 150) *
+                100
+            );
+
+        } else if (challengeId === 5) {
+
+            // CHALLENGE 5:
+            // 200 STARTING XP
+            // 10 XP PENALTY
+            // 100 XP MINIMUM
+
+            const remainingXP = Math.max(
+                100,
+                200 - (Math.min(answers.mistakes, 10) * 10)
+            );
+
+            accuracy = Math.round(
+                (correctFields / totalFields) *
+                (remainingXP / 200) *
                 100
             );
 
@@ -363,8 +507,9 @@ router.post('/:id/submit', async (req, res) => {
 
         }
 
+
         // ----------------------------------
-        // Save attempt through existing service
+        // SAVE ATTEMPT
         // ----------------------------------
 
         const saved = await saveAttempt({
@@ -375,6 +520,11 @@ router.post('/:id/submit', async (req, res) => {
             submitted: answers,
             mistakes: challengeId === 4 ? answers.mistakes : 0
         });
+
+
+        // ----------------------------------
+        // SEND RESPONSE
+        // ----------------------------------
 
         res.set('Cache-Control', 'no-store');
 
@@ -392,12 +542,15 @@ router.post('/:id/submit', async (req, res) => {
         });
 
     } catch (err) {
+
         console.error('Submit challenge error:', err);
 
         res.status(500).json({
             message: 'Could not submit challenge.'
         });
+
     }
+
 });
 
 
