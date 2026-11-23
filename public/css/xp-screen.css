@@ -1,0 +1,221 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080a0a;
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.xp-container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.xp-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.xp-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #00ff88;
+    color: #080a0a;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.xp-header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.xp-header h1 span {
+    color: #00ff88;
+}
+
+.completion-section {
+    text-align: center;
+    padding: 45px 30px;
+    background: #0d0f0f;
+    border: 1px solid #1d382b;
+    border-radius: 18px;
+    box-shadow: 0 0 35px rgba(0, 255, 136, 0.06);
+}
+
+.completion-label {
+    color: #00ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.completion-section h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(23px, 5vw, 36px);
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.challenge-title {
+    color: #a5b5ab;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.stars-container {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 8px;
+}
+
+.star {
+    font-size: 42px;
+    color: #343b36;
+    transition: color 0.3s ease;
+}
+
+.star.earned {
+    color: #00ff88;
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.55);
+}
+
+.stars-earned {
+    color: #a5b5ab;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.xp-reward-card {
+    max-width: 430px;
+    margin: 0 auto 30px;
+    padding: 28px 20px;
+    background: #080f0b;
+    border: 1px solid #176b43;
+    border-radius: 14px;
+}
+
+.reward-label,
+.total-label {
+    color: #8b9b90;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.xp-reward-card h3 {
+    color: #00ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 42px;
+    margin: 12px 0 22px;
+    text-shadow: 0 0 18px rgba(0, 255, 136, 0.2);
+}
+
+.reward-divider {
+    height: 1px;
+    background: #234333;
+    margin-bottom: 20px;
+}
+
+.total-xp {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.achievement-section {
+    max-width: 430px;
+    margin: 0 auto 25px;
+    padding: 20px;
+    background: #101b14;
+    border: 1px solid #285b3d;
+    border-radius: 12px;
+}
+
+.achievement-section h3 {
+    color: #00ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.achievement-item {
+    color: #d5e6da;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.completion-message {
+    color: #a5b5ab;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.continue-button {
+    display: inline-block;
+    padding: 15px 28px;
+    background: #00ff88;
+    color: #080a0a;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.25s ease;
+}
+
+.continue-button:hover {
+    background: #39ffab;
+    box-shadow: 0 0 22px rgba(0, 255, 136, 0.3);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .completion-section {
+        padding: 35px 18px;
+    }
+
+    .xp-header {
+        margin-bottom: 30px;
+    }
+
+    .star {
+        font-size: 34px;
+    }
+
+    .xp-reward-card h3 {
+        font-size: 35px;
+    }
+
+    .continue-button {
+        width: 100%;
+        padding: 15px 12px;
+    }
+}

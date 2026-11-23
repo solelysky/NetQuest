@@ -1759,3 +1759,144 @@ body {
     letter-spacing: 1px;
     text-transform: uppercase;
 }
+
+
+/* =========================================
+   CHALLENGE 6 - DNS TROUBLESHOOTING
+========================================= */
+
+/* DNS TOPOLOGY */
+
+.dns-topology {
+    gap: 18px;
+}
+
+.dns-server-grid {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 50px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.dns-server-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 150px;
+}
+
+.dns-server-card .network-device {
+    min-width: 140px;
+}
+
+.dns-server-card .device-status {
+    text-align: center;
+    font-size: 0.7rem;
+}
+
+
+/* DNS RECORD MONITOR */
+
+.dns-record-section {
+    margin-top: 35px;
+}
+
+.dns-record-section .dhcp-section-heading {
+    margin-bottom: 20px;
+}
+
+.dns-record-section .dhcp-lease-table-wrapper {
+    overflow-x: auto;
+}
+
+
+/* DNS PROGRESS CARDS */
+
+#dhcp-progress,
+#client-progress,
+#record-progress,
+#resolution-progress {
+    transition: border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+#dhcp-progress.completed,
+#client-progress.completed,
+#record-progress.completed,
+#resolution-progress.completed {
+    border-color: #00ff99;
+}
+
+
+/* DNS RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .dns-server-grid {
+        gap: 25px;
+    }
+
+    .dns-server-card {
+        min-width: 120px;
+    }
+
+    .dns-server-card .network-device {
+        min-width: 120px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .dns-server-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .dns-record-section {
+        margin-top: 25px;
+    }
+
+}
+
+/* =========================================
+   CHALLENGE 6 - DNS SERVER LAYOUT FIX
+========================================= */
+
+.dns-server-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto;
+}
+
+.dns-server-card {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.dns-server-card .network-device {
+    width: 100%;
+    min-width: 0;
+    max-width: 210px;
+}
+
+/* Stack servers only on narrow screens */
+@media (max-width: 480px) {
+    .dns-server-grid {
+        grid-template-columns: 1fr;
+        max-width: 260px;
+    }
+}

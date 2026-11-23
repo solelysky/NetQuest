@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetQuest - Challenge Complete</title>
+
+    <link rel="stylesheet" href="css/xp-screen.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="xp-container">
+
+        <header class="xp-header">
+            <div class="xp-logo">NQ</div>
+            <h1>Net<span>Quest</span></h1>
+        </header>
+
+        <section class="completion-section">
+
+            <p class="completion-label">MISSION REPORT</p>
+
+            <h2>CHALLENGE COMPLETED!</h2>
+
+            <p id="challenge-title" class="challenge-title">
+                Challenge Complete
+            </p>
+
+            <div class="stars-container" id="stars-container">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+            </div>
+
+            <p id="stars-earned" class="stars-earned">0 / 3 STARS</p>
+
+            <div class="xp-reward-card">
+
+                <p class="reward-label">XP EARNED</p>
+
+                <h3 id="xp-earned">+0 XP</h3>
+
+                <div class="reward-divider"></div>
+
+                <p class="total-label">TOTAL XP</p>
+
+                <p id="total-xp" class="total-xp">0 XP</p>
+
+            </div>
+
+            <section id="achievement-section" class="achievement-section" hidden>
+                <h3>NEW ACHIEVEMENTS UNLOCKED</h3>
+                <div id="achievement-list"></div>
+            </section>
+
+            <p id="completion-message" class="completion-message">
+                Great work! You've successfully completed this challenge.
+            </p>
+
+            <a href="level-select.html" class="continue-button">
+                CONTINUE TO LEVEL SELECT
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="js/xp-screen.js"></script>
+
+</body>
+</html>

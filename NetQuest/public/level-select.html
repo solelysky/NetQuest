@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetQuest - Select Challenge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/level-select.css">
+    <script src="js/level-select.js" defer></script>
+</head>
+<body>
+
+    <main class="level-page">
+
+        <header class="page-header">
+            <div class="brand">
+                <span class="brand-symbol">NQ</span>
+                <div>
+                    <p class="brand-label">NETWORK OPERATIONS SIMULATOR</p>
+                    <h1>NET<span>QUEST</span></h1>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div class="section-tag">MISSION CONTROL // LEVEL SELECTION</div>
+
+            <h2>CHOOSE YOUR <span>CHALLENGE</span></h2>
+
+            <p>
+                Select a network troubleshooting mission and prove your
+                skills. Diagnose the problem, configure the network, and
+                earn experience points.
+            </p>
+        </section>
+
+        <section class="overview-section">
+            <div class="overview-card">
+                <span class="overview-label">AVAILABLE MISSIONS</span>
+                <strong id="available-count">06</strong>
+                <small>ALL CHALLENGES UNLOCKED</small>
+            </div>
+
+            <div class="overview-card">
+                <span class="overview-label">TOTAL POSSIBLE XP</span>
+                <strong id="total-xp">900 XP</strong>
+                <small>COMPLETE ALL SIX MISSIONS</small>
+            </div>
+
+            <div class="overview-card">
+                <span class="overview-label">DIFFICULTY RANGE</span>
+                <strong>01–06</strong>
+                <small>BEGINNER TO ADVANCED</small>
+            </div>
+        </section>
+
+        <section class="missions-section">
+            <div class="missions-heading">
+                <div>
+                    <p class="section-tag">AVAILABLE OPERATIONS</p>
+                    <h2>MISSION SELECT</h2>
+                </div>
+
+                <span class="mission-counter">06 MISSIONS AVAILABLE</span>
+            </div>
+
+            <div class="mission-grid">
+
+                <!-- CHALLENGE 1 -->
+                <article class="mission-card">
+                    <div class="mission-top">
+                        <span class="mission-number">MISSION 01</span>
+                        <span class="difficulty beginner">BEGINNER</span>
+                    </div>
+
+                    <div class="mission-icon">⌖</div>
+
+                    <h3>CONNECTION PROBLEM</h3>
+                    <p class="mission-topic">DEFAULT GATEWAY</p>
+
+                    <p class="mission-description">
+                        A workstation cannot communicate with devices
+                        outside its local network. Find and correct
+                        the gateway configuration.
+                    </p>
+
+                    <div class="mission-footer">
+                        <div class="xp-reward">
+                            <span>REWARD</span>
+                            <strong>100 XP</strong>
+                        </div>
+                        <a href="/netquest-game/game.html" class="play-button">
+                            PLAY MISSION <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CHALLENGE 2 -->
+                <article class="mission-card">
+                    <div class="mission-top">
+                        <span class="mission-number">MISSION 02</span>
+                        <span class="difficulty beginner">BEGINNER</span>
+                    </div>
+
+                    <div class="mission-icon">⌘</div>
+
+                    <h3>WRONG ADDRESS</h3>
+                    <p class="mission-topic">IP ADDRESSING</p>
+
+                    <p class="mission-description">
+                        A device has an incorrect network configuration.
+                        Identify the addressing problem and restore
+                        proper communication.
+                    </p>
+
+                    <div class="mission-footer">
+                        <div class="xp-reward">
+                            <span>REWARD</span>
+                            <strong>100 XP</strong>
+                        </div>
+                        <a href="/netquest-game/challenge2.html" class="play-button">
+                            PLAY MISSION <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CHALLENGE 3 -->
+                <article class="mission-card">
+                    <div class="mission-top">
+                        <span class="mission-number">MISSION 03</span>
+                        <span class="difficulty intermediate">INTERMEDIATE</span>
+                    </div>
+
+                    <div class="mission-icon">◇</div>
+
+                    <h3>ADDRESS CLASH</h3>
+                    <p class="mission-topic">DUPLICATE IP ADDRESS</p>
+
+                    <p class="mission-description">
+                        Two devices are experiencing an IP address
+                        conflict. Investigate the network and resolve
+                        the duplicate address.
+                    </p>
+
+                    <div class="mission-footer">
+                        <div class="xp-reward">
+                            <span>REWARD</span>
+                            <strong>150 XP</strong>
+                        </div>
+                        <a href="/netquest-game/challenge3.html" class="play-button">
+                            PLAY MISSION <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CHALLENGE 4 -->
+                <article class="mission-card">
+                    <div class="mission-top">
+                        <span class="mission-number">MISSION 04</span>
+                        <span class="difficulty intermediate">INTERMEDIATE</span>
+                    </div>
+
+                    <div class="mission-icon">▤</div>
+
+                    <h3>WRONG NETWORK</h3>
+                    <p class="mission-topic">VLAN CONFIGURATION</p>
+
+                    <p class="mission-description">
+                        Devices cannot communicate with their assigned
+                        network. Inspect the switch configuration and
+                        correct the VLAN assignments.
+                    </p>
+
+                    <div class="mission-footer">
+                        <div class="xp-reward">
+                            <span>REWARD</span>
+                            <strong>150 XP</strong>
+                        </div>
+                        <a href="/netquest-game/challenge4.html" class="play-button">
+                            PLAY MISSION <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CHALLENGE 5 -->
+                <article class="mission-card">
+                    <div class="mission-top">
+                        <span class="mission-number">MISSION 05</span>
+                        <span class="difficulty advanced">ADVANCED</span>
+                    </div>
+
+                    <div class="mission-icon">⌁</div>
+
+                    <h3>NO ADDRESS GIVEN</h3>
+                    <p class="mission-topic">DHCP CONFIGURATION</p>
+
+                    <p class="mission-description">
+                        Workstations are unable to obtain valid IP
+                        addresses automatically. Diagnose and repair
+                        the DHCP configuration.
+                    </p>
+
+                    <div class="mission-footer">
+                        <div class="xp-reward">
+                            <span>REWARD</span>
+                            <strong>200 XP</strong>
+                        </div>
+                        <a href="/netquest-game/challenge5.html" class="play-button">
+                            PLAY MISSION <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CHALLENGE 6 -->
+                <article class="mission-card">
+                    <div class="mission-top">
+                        <span class="mission-number">MISSION 06</span>
+                        <span class="difficulty advanced">ADVANCED</span>
+                    </div>
+
+                    <div class="mission-icon">⌕</div>
+
+                    <h3>CAN'T FIND WEBSITE</h3>
+                    <p class="mission-topic">DNS CONFIGURATION</p>
+
+                    <p class="mission-description">
+                        Users can access network devices but cannot
+                        reach a website using its hostname. Investigate
+                        and repair DNS resolution.
+                    </p>
+
+                    <div class="mission-footer">
+                        <div class="xp-reward">
+                            <span>REWARD</span>
+                            <strong>200 XP</strong>
+                        </div>
+                        <a href="/netquest-game/challenge6.html" class="play-button">
+                            PLAY MISSION <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <p>NETQUEST // NETWORK TROUBLESHOOTING SIMULATOR</p>
+            <span>ALL SYSTEMS OPERATIONAL</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>

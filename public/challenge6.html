@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NetQuest - Challenge 6</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<main class="game-page">
+
+    <!-- CHALLENGE HEADER -->
+    <section class="challenge-header">
+        <div>
+            <p class="challenge-number">CHALLENGE 6</p>
+            <h1>Can't Find Website</h1>
+            <p class="challenge-topic">DNS Configuration</p>
+        </div>
+
+        <div class="xp-box">
+            <span>REWARD</span>
+            <strong id="xp-display">200 XP</strong>
+        </div>
+    </section>
+
+
+    <!-- NETWORK SUPPORT TICKET -->
+    <section class="ticket-box">
+        <h2>Network Support Ticket #006</h2>
+
+        <p>
+            Office employees can communicate with network devices using
+            IP addresses, but they cannot access the company website using
+            its domain name. Investigate the DHCP configuration and DNS
+            records, identify the problems, and restore hostname resolution
+            across the office network.
+        </p>
+    </section>
+
+
+    <!-- NETWORK TOPOLOGY -->
+    <section class="topology-section">
+        <h2>Network Topology</h2>
+
+        <div class="dhcp-topology dns-topology">
+
+            <!-- ROUTER -->
+            <div class="dhcp-router-container">
+                <div class="network-device router">
+                    <div class="device-icon">◉</div>
+                    <span>R1</span>
+                    <small>192.168.70.1</small>
+                </div>
+
+                <span class="dhcp-device-label">
+                    ROUTER / DHCP SERVER / DEFAULT GATEWAY
+                </span>
+            </div>
+
+            <div class="dhcp-link"></div>
+
+            <!-- SWITCH -->
+            <div class="network-device switch">
+                <div class="device-icon">▣</div>
+                <span>SW1</span>
+                <small>Central Switch</small>
+            </div>
+
+            <div class="dhcp-link"></div>
+
+            <!-- CONNECTION BUS -->
+            <div class="dhcp-bus">
+                <span>OFFICE NETWORK CONNECTIONS</span>
+            </div>
+
+            <!-- SERVERS -->
+            <div class="dns-server-grid">
+
+                <div class="dns-server-card" id="topology-dns">
+                    <div class="network-device server">
+                        <div class="device-icon">▤</div>
+                        <span>DNS-01</span>
+                        <small>192.168.70.10</small>
+                    </div>
+
+                    <span class="device-status conflict" id="dns-server-status">
+                        RECORD MISCONFIGURED
+                    </span>
+                </div>
+
+                <div class="dns-server-card" id="topology-web">
+                    <div class="network-device server">
+                        <div class="device-icon">▤</div>
+                        <span>WEB-01</span>
+                        <small>192.168.70.20</small>
+                    </div>
+
+                    <span class="device-status">
+                        WEB SERVER
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- CLIENT DEVICES -->
+            <div class="dhcp-client-grid">
+
+                <div class="dhcp-client-card" id="topology-pc1">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-01</span>
+                        <small id="topology-ip-pc1">DHCP CLIENT</small>
+                    </div>
+
+                    <span class="device-status conflict" id="topology-status-pc1">
+                        DNS MISCONFIGURED
+                    </span>
+                </div>
+
+                <div class="dhcp-client-card" id="topology-pc2">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-02</span>
+                        <small id="topology-ip-pc2">DHCP CLIENT</small>
+                    </div>
+
+                    <span class="device-status conflict" id="topology-status-pc2">
+                        DNS MISCONFIGURED
+                    </span>
+                </div>
+
+                <div class="dhcp-client-card" id="topology-pc3">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-03</span>
+                        <small id="topology-ip-pc3">DHCP CLIENT</small>
+                    </div>
+
+                    <span class="device-status conflict" id="topology-status-pc3">
+                        DNS MISCONFIGURED
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- NETWORK INFORMATION -->
+    <section class="dhcp-info-section">
+        <h2>Network Information</h2>
+
+        <div class="dhcp-info-grid">
+
+            <div class="dhcp-info-card">
+                <span>NETWORK</span>
+                <strong>192.168.70.0/24</strong>
+            </div>
+
+            <div class="dhcp-info-card">
+                <span>DEFAULT GATEWAY</span>
+                <strong>192.168.70.1</strong>
+            </div>
+
+            <div class="dhcp-info-card">
+                <span>DNS SERVER</span>
+                <strong>192.168.70.10</strong>
+            </div>
+
+            <div class="dhcp-info-card">
+                <span>WEBSITE</span>
+                <strong>www.office.local</strong>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DHCP CLIENT MONITOR -->
+    <section class="dhcp-lease-section">
+        <div class="dhcp-section-heading">
+            <div>
+                <h2>DHCP Client Monitor</h2>
+                <p>Assigned IP addresses and DNS server settings</p>
+            </div>
+
+            <span class="dhcp-monitor-status" id="dhcp-server-status">
+                DNS CONFIGURATION ERROR
+            </span>
+        </div>
+
+        <div class="dhcp-lease-table-wrapper">
+            <table class="dhcp-lease-table">
+                <thead>
+                    <tr>
+                        <th>DEVICE</th>
+                        <th>IP ADDRESS</th>
+                        <th>DNS SERVER</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr id="lease-pc1">
+                        <td>PC-01</td>
+                        <td id="lease-ip-pc1">---</td>
+                        <td id="lease-dns-pc1">---</td>
+                        <td>
+                            <span class="lease-status pending" id="lease-status-pc1">
+                                NOT VERIFIED
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr id="lease-pc2">
+                        <td>PC-02</td>
+                        <td id="lease-ip-pc2">---</td>
+                        <td id="lease-dns-pc2">---</td>
+                        <td>
+                            <span class="lease-status pending" id="lease-status-pc2">
+                                NOT VERIFIED
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr id="lease-pc3">
+                        <td>PC-03</td>
+                        <td id="lease-ip-pc3">---</td>
+                        <td id="lease-dns-pc3">---</td>
+                        <td>
+                            <span class="lease-status pending" id="lease-status-pc3">
+                                NOT VERIFIED
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- DNS RECORD MONITOR -->
+    <section class="dns-record-section">
+
+        <div class="dhcp-section-heading">
+            <div>
+                <h2>DNS Record Monitor</h2>
+                <p>Registered domain names and their corresponding IP addresses</p>
+            </div>
+
+            <span class="dhcp-monitor-status" id="dns-record-status">
+                RECORD ERROR
+            </span>
+        </div>
+
+        <div class="dhcp-lease-table-wrapper">
+            <table class="dhcp-lease-table">
+                <thead>
+                    <tr>
+                        <th>HOSTNAME</th>
+                        <th>RECORD TYPE</th>
+                        <th>IP ADDRESS</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>www.office.local</td>
+                        <td>A</td>
+                        <td id="dns-record-ip">192.168.70.30</td>
+                        <td>
+                            <span class="lease-status pending" id="dns-record-entry-status">
+                                INCORRECT
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- NETWORK TERMINAL -->
+    <section class="dhcp-terminal-section">
+
+        <div class="dhcp-terminal-toolbar">
+            <div>
+                <h2>Network Terminal</h2>
+                <p>Inspect and configure network devices</p>
+            </div>
+
+            <div class="dhcp-device-selector">
+                <label for="device-select">SELECT DEVICE</label>
+
+                <select id="device-select">
+                    <option value="R1">R1 - Router</option>
+                    <option value="DNS-01">DNS-01 - DNS Server</option>
+                    <option value="PC-01">PC-01</option>
+                    <option value="PC-02">PC-02</option>
+                    <option value="PC-03">PC-03</option>
+                </select>
+            </div>
+        </div>
+
+
+        <!-- TERMINAL WINDOW -->
+        <div class="dhcp-terminal">
+
+            <div class="dhcp-terminal-header">
+                <div class="terminal-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <span id="terminal-device-name">R1 - ROUTER TERMINAL</span>
+
+                <span class="terminal-status">ONLINE</span>
+            </div>
+
+            <div class="dhcp-terminal-output" id="terminal-output">
+                <p>NetQuest Network Terminal v1.0</p>
+                <p>Device: R1</p>
+                <p>Type a command to begin troubleshooting.</p>
+                <p>------------------------------------------------</p>
+                <p>R1&gt;</p>
+            </div>
+
+            <div class="dhcp-terminal-input">
+
+                <span id="terminal-prompt">R1&gt;</span>
+
+                <input
+                    type="text"
+                    id="command-input"
+                    placeholder="Enter command..."
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <button id="execute-command" type="button">
+                    EXECUTE
+                </button>
+
+            </div>
+
+            <div class="dhcp-terminal-actions">
+                <button id="clear-terminal" type="button">
+                    CLEAR TERMINAL
+                </button>
+            </div>
+
+            <div id="terminal-feedback" class="terminal-feedback"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TROUBLESHOOTING PROGRESS -->
+    <section class="dhcp-progress-section">
+        <h2>Troubleshooting Progress</h2>
+
+        <div class="dhcp-progress-grid">
+
+            <div class="dhcp-progress-card" id="dhcp-progress">
+                <span>DHCP DNS SETTING</span>
+                <strong id="dhcp-progress-status">NOT FIXED</strong>
+            </div>
+
+            <div class="dhcp-progress-card" id="client-progress">
+                <span>CLIENT DNS SETTINGS</span>
+                <strong id="client-progress-status">0 / 3 VERIFIED</strong>
+            </div>
+
+            <div class="dhcp-progress-card" id="record-progress">
+                <span>DNS A RECORD</span>
+                <strong id="record-progress-status">NOT FIXED</strong>
+            </div>
+
+            <div class="dhcp-progress-card" id="resolution-progress">
+                <span>HOSTNAME RESOLUTION</span>
+                <strong id="resolution-progress-status">NOT VERIFIED</strong>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CHALLENGE CONTROLS -->
+    <section class="challenge-controls">
+
+        <button id="check-answer" type="button">
+            CHECK ANSWER
+        </button>
+
+        <button id="reset-answer" type="button">
+            RESET ANSWER
+        </button>
+
+        <div id="feedback" class="challenge-feedback"></div>
+
+    </section>
+
+</main>
+
+<script src="js/challenge6.js"></script>
+
+</body>
+</html>

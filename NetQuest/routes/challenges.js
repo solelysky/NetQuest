@@ -225,7 +225,6 @@ function validateChallenge4(answers) {
 // ======================================
 
 function validateChallenge5(answers) {
-
     const correctConfig = {
         network: '192.168.50.0',
         subnetMask: '255.255.255.0',
@@ -239,7 +238,6 @@ function validateChallenge5(answers) {
     };
 
     return {
-
         network:
             answers.network === correctConfig.network,
 
@@ -266,7 +264,52 @@ function validateChallenge5(answers) {
 
         pc3Gateway:
             answers.pc3Gateway === correctConfig.defaultRouter
+    };
+}
 
+
+// ======================================
+// CHALLENGE 6 VALIDATION
+// Can't Find Website — DNS Configuration
+// ======================================
+
+function validateChallenge6(answers) {
+    const correctDNS = '192.168.70.10';
+    const correctWebsiteIP = '192.168.70.20';
+
+    return {
+        dhcpDnsServer:
+            answers.dhcpDnsServer === correctDNS,
+
+        pc1Dns:
+            answers.pc1Dns === correctDNS,
+
+        pc1Resolution:
+            answers.pc1ResolvedIP === correctWebsiteIP,
+
+        pc1Ping:
+            answers.pc1PingVerified === true,
+
+        pc2Dns:
+            answers.pc2Dns === correctDNS,
+
+        pc2Resolution:
+            answers.pc2ResolvedIP === correctWebsiteIP,
+
+        pc2Ping:
+            answers.pc2PingVerified === true,
+
+        pc3Dns:
+            answers.pc3Dns === correctDNS,
+
+        pc3Resolution:
+            answers.pc3ResolvedIP === correctWebsiteIP,
+
+        pc3Ping:
+            answers.pc3PingVerified === true,
+
+        dnsRecord:
+            answers.dnsRecordIP === correctWebsiteIP
     };
 }
 
@@ -294,8 +337,8 @@ router.post('/:id/submit', async (req, res) => {
         });
     }
 
-    // ALLOW CHALLENGES 1–5
-    if (![1, 2, 3, 4, 5].includes(challengeId)) {
+    // ALLOW CHALLENGES 1–6
+    if (![1, 2, 3, 4, 5, 6].includes(challengeId)) {
         return res.status(400).json({
             message: 'Validation for this challenge is not available yet.'
         });
@@ -335,7 +378,6 @@ router.post('/:id/submit', async (req, res) => {
         answers.accessVlan = payload.accessVlan;
         answers.trunkAllowedVlans = payload.trunkAllowedVlans;
         answers.mistakes = payload.mistakes;
-
     }
 
 
@@ -381,7 +423,84 @@ router.post('/:id/submit', async (req, res) => {
         }
 
         answers.mistakes = payload.mistakes;
+    }
 
+
+    // ----------------------------------
+    // CHALLENGE 6 SUBMISSION
+    // ----------------------------------
+
+    else if (challengeId === 6) {
+
+        // These fields must contain non-empty strings.
+        const requiredStringFields = [
+            'dhcpDnsServer',
+            'pc1Dns',
+            'pc2Dns',
+            'pc3Dns',
+            'dnsRecordIP'
+        ];
+
+        for (const field of requiredStringFields) {
+
+            if (
+                typeof payload[field] !== 'string' ||
+                payload[field].trim() === ''
+            ) {
+                return res.status(400).json({
+                    message: `Please provide a valid ${field} value.`
+                });
+            }
+
+            answers[field] = payload[field].trim();
+        }
+
+        // Resolution fields may be empty if lookup
+        // has not been performed yet.
+        const resolutionFields = [
+            'pc1ResolvedIP',
+            'pc2ResolvedIP',
+            'pc3ResolvedIP'
+        ];
+
+        for (const field of resolutionFields) {
+
+            if (typeof payload[field] !== 'string') {
+                return res.status(400).json({
+                    message: `Please provide a valid ${field} value.`
+                });
+            }
+
+            answers[field] = payload[field].trim();
+        }
+
+        const requiredBooleanFields = [
+            'pc1PingVerified',
+            'pc2PingVerified',
+            'pc3PingVerified'
+        ];
+
+        for (const field of requiredBooleanFields) {
+
+            if (typeof payload[field] !== 'boolean') {
+                return res.status(400).json({
+                    message: `Please provide a valid ${field} value.`
+                });
+            }
+
+            answers[field] = payload[field];
+        }
+
+        if (
+            !Number.isInteger(payload.mistakes) ||
+            payload.mistakes < 0
+        ) {
+            return res.status(400).json({
+                message: 'Invalid Challenge 6 mistake count.'
+            });
+        }
+
+        answers.mistakes = payload.mistakes;
     }
 
 
@@ -444,8 +563,11 @@ router.post('/:id/submit', async (req, res) => {
         } else if (challengeId === 4) {
             fieldResults = validateChallenge4(answers);
 
-        } else {
+        } else if (challengeId === 5) {
             fieldResults = validateChallenge5(answers);
+
+        } else {
+            fieldResults = validateChallenge6(answers);
         }
 
 
@@ -481,9 +603,9 @@ router.post('/:id/submit', async (req, res) => {
                 100
             );
 
-        } else if (challengeId === 5) {
+        } else if (challengeId === 5 || challengeId === 6) {
 
-            // CHALLENGE 5:
+            // CHALLENGES 5 AND 6:
             // 200 STARTING XP
             // 10 XP PENALTY
             // 100 XP MINIMUM
@@ -504,7 +626,6 @@ router.post('/:id/submit', async (req, res) => {
             accuracy = Math.round(
                 (correctFields / totalFields) * 100
             );
-
         }
 
 
@@ -518,7 +639,9 @@ router.post('/:id/submit', async (req, res) => {
             solved,
             accuracy,
             submitted: answers,
-            mistakes: challengeId === 4 ? answers.mistakes : 0
+            mistakes: [4, 5, 6].includes(challengeId)
+                ? answers.mistakes
+                : 0
         });
 
 
@@ -548,9 +671,7 @@ router.post('/:id/submit', async (req, res) => {
         res.status(500).json({
             message: 'Could not submit challenge.'
         });
-
     }
-
 });
 
 
