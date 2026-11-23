@@ -1168,67 +1168,30 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // CHALLENGE COMPLETED
-            challengeCompleted = true;
+            
+// CHALLENGE COMPLETED
+challengeCompleted = true;
 
-            const heading = document.createElement("h3");
+// Save the actual backend reward response
+const xpResult = {
+    challengeTitle: "Can't Find Website",
+    xp: result.xp,
+    totalXp: result.totalXp,
+    stars: result.stars,
+    newAchievements: result.newAchievements || []
+};
 
-            heading.textContent =
-                "CHALLENGE COMPLETED!";
+sessionStorage.setItem(
+    "netquestXpResult",
+    JSON.stringify(xpResult)
+);
 
-            const message = document.createElement("p");
+console.log("Challenge 6 submission:", result);
+console.log("XP screen data:", xpResult);
 
-            message.textContent =
-                "Excellent work! The DHCP DNS configuration, client leases, DNS record, and website resolution are all correct.";
+// Redirect to the dedicated XP screen
+window.location.href = "/xp-screen.html";
 
-            const reward = document.createElement("p");
-
-            reward.textContent =
-                `Final XP: ${currentXP} XP`;
-
-            const earnedXP = document.createElement("p");
-
-            earnedXP.textContent =
-                `XP Earned: ${result.xp}`;
-
-            const stars = document.createElement("p");
-
-            stars.textContent =
-                `Stars: ${result.stars}/3`;
-
-            challengeFeedback.append(
-                heading,
-                message,
-                reward,
-                earnedXP,
-                stars
-            );
-
-            if (
-                Array.isArray(result.newAchievements) &&
-                result.newAchievements.length > 0
-            ) {
-
-                const achievement = document.createElement("p");
-
-                achievement.textContent =
-                    `New Achievements: ${result.newAchievements.join(", ")}`;
-
-                challengeFeedback.appendChild(achievement);
-            }
-
-            challengeFeedback.classList.add("success");
-
-            checkAnswerButton.disabled = true;
-            resetAnswerButton.disabled = true;
-
-            showFeedback(
-                "All DNS troubleshooting requirements satisfied!",
-                "success"
-            );
-
-            console.log("Challenge 6 submission:", result);
-            console.log("Total XP:", result.totalXp);
 
         } catch (error) {
 
