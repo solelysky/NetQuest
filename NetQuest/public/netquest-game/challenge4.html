@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NetQuest - Challenge 4</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<main class="game-page">
+
+    <!-- CHALLENGE HEADER -->
+    <section class="challenge-header">
+        <div>
+            <p class="challenge-number">CHALLENGE 4</p>
+            <h1>Wrong Network</h1>
+            <p class="challenge-topic">VLAN Configuration</p>
+        </div>
+
+        <div class="xp-box">
+            <span>REWARD</span>
+            <strong id="xp-display">150 XP</strong>
+        </div>
+    </section>
+
+    <!-- NETWORK SUPPORT TICKET -->
+    <section class="ticket-box">
+        <h2>Network Support Ticket #004</h2>
+
+        <p>
+            The company is experiencing connectivity problems between
+            devices in different departments. Some computers cannot
+            communicate with their intended network resources.
+            Investigate the switch configurations, identify the
+            configuration errors, and restore proper VLAN connectivity.
+        </p>
+    </section>
+
+    <!-- NETWORK TOPOLOGY -->
+    <section class="topology-section">
+        <h2>Network Topology</h2>
+
+        <div class="vlan-topology">
+
+            <!-- SWITCH 1 -->
+            <div class="vlan-switch-card">
+
+                <div class="vlan-switch-heading">
+                    <span class="device-icon">▣</span>
+                    <div>
+                        <strong>SW1</strong>
+                        <small>Access Switch 1</small>
+                    </div>
+                </div>
+
+                <div class="vlan-connection-list">
+
+                    <div class="vlan-device">
+                        <span>PC-01</span>
+                        <small>Administration</small>
+                        <strong>Fa0/1</strong>
+                    </div>
+
+                    <div class="vlan-device">
+                        <span>PC-02</span>
+                        <small>IT Department</small>
+                        <strong>Fa0/2</strong>
+                    </div>
+
+                    <div class="vlan-device">
+                        <span>Server-01</span>
+                        <small>Finance</small>
+                        <strong>Fa0/3</strong>
+                    </div>
+
+                </div>
+
+                <div class="vlan-trunk-port">
+                    <span>TRUNK LINK</span>
+                    <strong>Gi0/1</strong>
+                </div>
+
+            </div>
+
+            <!-- SWITCH CONNECTION -->
+            <div class="vlan-interconnection">
+                <div class="vlan-link-line"></div>
+                <span>802.1Q TRUNK</span>
+                <small>Gi0/1 ↔ Gi0/1</small>
+                <div class="vlan-link-line"></div>
+            </div>
+
+            <!-- SWITCH 2 -->
+            <div class="vlan-switch-card">
+
+                <div class="vlan-switch-heading">
+                    <span class="device-icon">▣</span>
+                    <div>
+                        <strong>SW2</strong>
+                        <small>Access Switch 2</small>
+                    </div>
+                </div>
+
+                <div class="vlan-connection-list">
+
+                    <div class="vlan-device">
+                        <span>PC-03</span>
+                        <small>Finance</small>
+                        <strong>Fa0/1</strong>
+                    </div>
+
+                    <div class="vlan-device">
+                        <span>PC-04</span>
+                        <small>IT Department</small>
+                        <strong>Fa0/2</strong>
+                    </div>
+
+                </div>
+
+                <div class="vlan-trunk-port">
+                    <span>TRUNK LINK</span>
+                    <strong>Gi0/1</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- VLAN LEGEND -->
+        <div class="vlan-legend">
+
+            <div>
+                <span class="vlan-indicator vlan-10"></span>
+                <span>VLAN 10 — Administration</span>
+            </div>
+
+            <div>
+                <span class="vlan-indicator vlan-20"></span>
+                <span>VLAN 20 — IT Department</span>
+            </div>
+
+            <div>
+                <span class="vlan-indicator vlan-30"></span>
+                <span>VLAN 30 — Finance</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DEPARTMENT INFORMATION -->
+    <section class="diagnostic-section">
+
+        <h2>Department Information</h2>
+
+        <div class="diagnostic-results">
+
+            <div class="diagnostic-row">
+                <span>Administration — VLAN 10</span>
+                <strong>192.168.10.0/24</strong>
+            </div>
+
+            <div class="diagnostic-row">
+                <span>IT Department — VLAN 20</span>
+                <strong>192.168.20.0/24</strong>
+            </div>
+
+            <div class="diagnostic-row">
+                <span>Finance — VLAN 30</span>
+                <strong>192.168.30.0/24</strong>
+            </div>
+
+        </div>
+
+        <p class="clash-diagnostic-note">
+            Use the department assignments and network information
+            to determine the correct switch configurations.
+        </p>
+
+    </section>
+
+    <!-- TROUBLESHOOTING OBJECTIVES -->
+    <section class="current-config-section">
+
+        <h2>Troubleshooting Objectives</h2>
+
+        <div class="clash-config-grid">
+
+            <div class="clash-config-card">
+                <h3>Access Port Configuration</h3>
+
+                <p>
+                    PC-02 cannot communicate properly with other
+                    devices in the IT Department.
+                </p>
+
+                <p class="clash-warning">
+                    Inspect the access port assignment on SW1.
+                </p>
+            </div>
+
+            <div class="clash-config-card">
+                <h3>Trunk Configuration</h3>
+
+                <p>
+                    Finance devices connected to different switches
+                    are experiencing connectivity problems.
+                </p>
+
+                <p class="clash-warning">
+                    Inspect the trunk configuration between SW1 and SW2.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CISCO IOS TERMINAL -->
+    <section class="config-section vlan-terminal-section">
+
+        <h2>Switch Configuration Terminal</h2>
+
+        <p class="config-instruction">
+            Investigate the switch configurations using Cisco IOS
+            commands. Identify and correct the configuration errors
+            to restore proper network connectivity.
+        </p>
+
+        <!-- SWITCH SELECTION -->
+        <div class="vlan-terminal-toolbar">
+
+            <label for="switch-select">Connected Device</label>
+
+            <select id="switch-select">
+                <option value="SW1">SW1 — Access Switch 1</option>
+                <option value="SW2">SW2 — Access Switch 2</option>
+            </select>
+
+        </div>
+
+        <!-- TERMINAL -->
+        <div class="vlan-terminal">
+
+            <div class="vlan-terminal-header">
+                <span>CISCO IOS COMMAND LINE INTERFACE</span>
+                <span class="terminal-status">● ONLINE</span>
+            </div>
+
+            <div
+                class="vlan-terminal-output"
+                id="terminal-output"
+                aria-live="polite"
+            >
+                <p>NetQuest Network Simulator</p>
+                <p>Device: SW1</p>
+                <p>Simulated Cisco IOS environment.</p>
+                <p>Type a command to begin troubleshooting.</p>
+                <br>
+            </div>
+
+            <div class="vlan-terminal-input">
+
+                <span id="terminal-prompt">SW1&gt;</span>
+
+                <input
+                    type="text"
+                    id="command-input"
+                    placeholder="Enter Cisco IOS command..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Cisco IOS command input"
+                >
+
+                <button id="execute-command" type="button">
+                    Execute
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="vlan-terminal-actions">
+            <button id="clear-terminal" type="button">
+                Clear Terminal
+            </button>
+        </div>
+
+        <p id="terminal-feedback" aria-live="polite"></p>
+
+        <!-- CHALLENGE PROGRESS -->
+        <div class="vlan-progress">
+
+            <h3>Configuration Progress</h3>
+
+            <div class="vlan-progress-item">
+                <span>PC-02 Access VLAN</span>
+                <strong id="access-progress">NOT RESOLVED</strong>
+            </div>
+
+            <div class="vlan-progress-item">
+                <span>SW1 Trunk Configuration</span>
+                <strong id="trunk-progress">NOT RESOLVED</strong>
+            </div>
+
+        </div>
+
+        <!-- GAME BUTTONS -->
+        <div class="game-buttons">
+            <button id="check-answer" type="button">
+                Check Network
+            </button>
+
+            <button id="reset-answer" type="button">
+                Reset Challenge
+            </button>
+        </div>
+
+        <p id="feedback" aria-live="polite"></p>
+
+    </section>
+
+</main>
+
+<script src="js/challenge4.js"></script>
+
+</body>
+</html>

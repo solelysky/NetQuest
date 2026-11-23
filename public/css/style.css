@@ -777,3 +777,383 @@ body {
         font-size: 9px;
     }
 }
+
+/* =========================================
+   CHALLENGE 4 — CYBERPUNK GREEN THEME
+========================================= */
+
+.vlan-topology {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr 1fr;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.vlan-switch-card {
+    background: #0b110e;
+    border: 1px solid #245638;
+    border-radius: 10px;
+    padding: 20px;
+    color: #fff;
+    min-width: 0;
+    box-shadow: 0 0 12px rgba(57, 255, 136, 0.05);
+}
+
+.vlan-switch-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #245638;
+}
+
+.vlan-switch-heading .device-icon {
+    font-size: 28px;
+    color: #39ff88;
+}
+
+.vlan-switch-heading strong,
+.vlan-switch-heading small {
+    display: block;
+}
+
+.vlan-switch-heading strong {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    color: #39ff88;
+}
+
+.vlan-switch-heading small {
+    color: #9eafa4;
+    margin-top: 4px;
+}
+
+.vlan-connection-list {
+    display: grid;
+    gap: 10px;
+    padding: 15px 0;
+}
+
+.vlan-device {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+    background: #111b15;
+    border: 1px solid #1b3826;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.vlan-device span {
+    color: #fff;
+    font-weight: 700;
+}
+
+.vlan-device small {
+    color: #9eafa4;
+    grid-column: 1;
+}
+
+.vlan-device strong {
+    color: #39ff88;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: 12px;
+}
+
+.vlan-trunk-port {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(57, 255, 136, 0.06);
+    border: 1px solid #245638;
+    border-radius: 6px;
+    padding: 11px;
+    gap: 8px;
+}
+
+.vlan-trunk-port span {
+    font-size: 11px;
+    color: #9eafa4;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.vlan-trunk-port strong {
+    color: #39ff88;
+}
+
+.vlan-interconnection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    color: #39ff88;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vlan-link-line {
+    width: 100%;
+    height: 3px;
+    background: #39ff88;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(57, 255, 136, 0.45);
+}
+
+.vlan-interconnection small {
+    color: #9eafa4;
+    font-size: 10px;
+}
+
+.vlan-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 25px;
+    margin-top: 20px;
+}
+
+.vlan-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #d5e3d9;
+}
+
+.vlan-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.vlan-10 {
+    background: #39ff88;
+}
+
+.vlan-20 {
+    background: #b8ffc9;
+}
+
+.vlan-30 {
+    background: #a5c7ad;
+}
+
+/* =========================================
+   CISCO TERMINAL
+========================================= */
+
+.vlan-terminal-section {
+    margin-top: 25px;
+}
+
+.vlan-terminal-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 12px;
+    flex-wrap: wrap;
+    color: #fff;
+}
+
+.vlan-terminal-toolbar label {
+    font-weight: 700;
+}
+
+.vlan-terminal-toolbar select {
+    background: #0b110e;
+    color: #39ff88;
+    border: 1px solid #245638;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font: inherit;
+}
+
+.vlan-terminal {
+    background: #030704;
+    border: 1px solid #245638;
+    border-radius: 8px;
+    overflow: hidden;
+    color: #d5e3d9;
+    font-family: Consolas, 'Courier New', monospace;
+    box-shadow: 0 0 15px rgba(57, 255, 136, 0.06);
+}
+
+.vlan-terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #101b14;
+    border-bottom: 1px solid #245638;
+    padding: 13px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    flex-wrap: wrap;
+    color: #fff;
+}
+
+.terminal-status {
+    color: #39ff88;
+}
+
+.vlan-terminal-output {
+    min-height: 220px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    color: #39ff88;
+}
+
+.vlan-terminal-output p {
+    margin: 0 0 5px;
+}
+
+.vlan-terminal-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #245638;
+    padding: 12px;
+}
+
+.vlan-terminal-input span {
+    color: #39ff88;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.vlan-terminal-input input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: #39ff88;
+    border: none;
+    outline: none;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 13px;
+}
+
+.vlan-terminal-input input::placeholder {
+    color: #60776a;
+}
+
+.vlan-terminal-input button,
+.vlan-terminal-actions button {
+    background: #39ff88;
+    color: #061009;
+    border: 1px solid #39ff88;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.vlan-terminal-input button:hover,
+.vlan-terminal-actions button:hover {
+    background: #b8ffc9;
+    box-shadow: 0 0 12px rgba(57, 255, 136, 0.35);
+}
+
+.vlan-terminal-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.vlan-terminal-actions button {
+    background: #101b14;
+    color: #39ff88;
+    border-color: #245638;
+}
+
+.vlan-terminal-actions button:hover {
+    background: #1b3826;
+}
+
+.vlan-progress {
+    margin-top: 25px;
+    padding: 18px;
+    background: #0b110e;
+    border: 1px solid #245638;
+    border-radius: 8px;
+}
+
+.vlan-progress h3 {
+    margin: 0 0 15px;
+    color: #39ff88;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.vlan-progress-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid #1b3826;
+    font-size: 13px;
+    color: #fff;
+}
+
+.vlan-progress-item strong {
+    color: #a5c7ad;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-align: right;
+}
+
+.vlan-progress-item strong.resolved {
+    color: #39ff88;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+    .vlan-topology {
+        grid-template-columns: 1fr;
+    }
+
+    .vlan-interconnection {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .vlan-link-line {
+        width: 25%;
+    }
+
+    .vlan-switch-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .vlan-terminal-input {
+        flex-wrap: wrap;
+    }
+
+    .vlan-terminal-input input {
+        min-width: 100%;
+        order: 2;
+    }
+
+    .vlan-terminal-input button {
+        order: 3;
+    }
+
+    .vlan-progress-item {
+        align-items: flex-start;
+    }
+}
