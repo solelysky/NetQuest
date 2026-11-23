@@ -372,7 +372,8 @@ router.post('/:id/submit', async (req, res) => {
             challengeId,
             solved,
             accuracy,
-            submitted: answers
+            submitted: answers,
+            mistakes: challengeId === 4 ? answers.mistakes : 0
         });
 
         res.set('Cache-Control', 'no-store');
