@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetQuest - Player Feedback</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/feedback.css">
+    <script src="js/feedback.js" defer></script>
+</head>
+<body>
+
+    <main class="feedback-page">
+
+        <header class="page-header">
+            <a href="/level-select.html" class="back-link">← BACK TO MISSIONS</a>
+
+            <div class="brand">
+                <span class="brand-symbol">NQ</span>
+                <div>
+                    <p class="brand-label">NETWORK OPERATIONS SIMULATOR</p>
+                    <h1>NET<span>QUEST</span></h1>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+        </header>
+
+        <section class="feedback-intro">
+            <p class="section-tag">PLAYER EXPERIENCE // FEEDBACK PORTAL</p>
+            <h2>YOUR FEEDBACK <span>MATTERS</span></h2>
+            <p>
+                Help us improve NetQuest! Share your experience,
+                rate the challenges, and tell us what we can do better.
+            </p>
+        </section>
+
+        <section class="feedback-container">
+
+            <form id="feedback-form">
+
+                <div class="form-section">
+                    <span class="form-number">01 // OVERALL EXPERIENCE</span>
+                    <h3>How would you rate your experience?</h3>
+                    <p class="form-description">
+                        Rate your overall experience playing NetQuest.
+                    </p>
+
+                    <div class="rating-group" data-rating="experienceRating">
+                        <input type="radio" name="experienceRating" id="experience-1" value="1">
+                        <label for="experience-1" title="Very Poor">★</label>
+
+                        <input type="radio" name="experienceRating" id="experience-2" value="2">
+                        <label for="experience-2" title="Poor">★</label>
+
+                        <input type="radio" name="experienceRating" id="experience-3" value="3">
+                        <label for="experience-3" title="Average">★</label>
+
+                        <input type="radio" name="experienceRating" id="experience-4" value="4">
+                        <label for="experience-4" title="Good">★</label>
+
+                        <input type="radio" name="experienceRating" id="experience-5" value="5">
+                        <label for="experience-5" title="Excellent">★</label>
+                    </div>
+
+                    <small class="rating-hint">Select 1 to 5 stars</small>
+                </div>
+
+                <div class="form-section">
+                    <span class="form-number">02 // CHALLENGE DIFFICULTY</span>
+                    <h3>How difficult were the challenges?</h3>
+                    <p class="form-description">
+                        Rate the overall difficulty of the six missions.
+                    </p>
+
+                    <div class="difficulty-options">
+                        <label class="difficulty-option">
+                            <input type="radio" name="difficultyRating" value="1">
+                            <span>Very Easy</span>
+                        </label>
+
+                        <label class="difficulty-option">
+                            <input type="radio" name="difficultyRating" value="2">
+                            <span>Easy</span>
+                        </label>
+
+                        <label class="difficulty-option">
+                            <input type="radio" name="difficultyRating" value="3">
+                            <span>Moderate</span>
+                        </label>
+
+                        <label class="difficulty-option">
+                            <input type="radio" name="difficultyRating" value="4">
+                            <span>Hard</span>
+                        </label>
+
+                        <label class="difficulty-option">
+                            <input type="radio" name="difficultyRating" value="5">
+                            <span>Very Hard</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <span class="form-number">03 // PLAYER EXPERIENCE</span>
+                    <h3>What did you like about NetQuest?</h3>
+                    <p class="form-description">
+                        Tell us about the features or missions you enjoyed.
+                    </p>
+
+                    <textarea
+                        id="liked"
+                        name="liked"
+                        maxlength="2000"
+                        placeholder="I enjoyed..."
+                    ></textarea>
+                </div>
+
+                <div class="form-section">
+                    <span class="form-number">04 // IMPROVEMENT SUGGESTIONS</span>
+                    <h3>What can we improve?</h3>
+                    <p class="form-description">
+                        Share any suggestions, concerns, or additional features
+                        you'd like to see.
+                    </p>
+
+                    <textarea
+                        id="suggestions"
+                        name="suggestions"
+                        maxlength="2000"
+                        placeholder="I suggest..."
+                    ></textarea>
+                </div>
+
+                <div id="feedback-message" role="status" aria-live="polite"></div>
+
+                <div class="form-actions">
+                    <button type="reset" class="reset-button">CLEAR FORM</button>
+                    <button type="submit" class="submit-button">SUBMIT FEEDBACK →</button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="page-footer">
+            <p>NETQUEST // NETWORK TROUBLESHOOTING SIMULATOR</p>
+            <span>THANK YOU FOR HELPING US IMPROVE</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>

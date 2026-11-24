@@ -99,3 +99,22 @@ CREATE TABLE IF NOT EXISTS user_achievements (
   CONSTRAINT fk_ua_user        FOREIGN KEY (user_id)        REFERENCES users (id)        ON DELETE CASCADE,
   CONSTRAINT fk_ua_achievement FOREIGN KEY (achievement_id) REFERENCES achievements (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- Player feedback and suggestions
+CREATE TABLE IF NOT EXISTS feedback (
+  id                  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id             INT UNSIGNED NOT NULL,
+  experience_rating   TINYINT UNSIGNED NOT NULL,
+  difficulty_rating   TINYINT UNSIGNED NOT NULL,
+  liked               TEXT NULL,
+  suggestions         TEXT NULL,
+  created_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_feedback_user_time (user_id, created_at),
+  CONSTRAINT fk_feedback_user
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT chk_feedback_experience
+    CHECK (experience_rating BETWEEN 1 AND 5),
+  CONSTRAINT chk_feedback_difficulty
+    CHECK (difficulty_rating BETWEEN 1 AND 5)
+) ENGINE=InnoDB;
