@@ -124,15 +124,30 @@ checkButton.addEventListener("click", async function () {
         applyFieldResults(result.fieldResults);
 
         // All fields are correct
-        if (result.correct) {
+if (result.correct) {
 
-            feedback.textContent =
-                "CONNECTION RESTORED! +" + currentXP + " XP";
+    // Save the actual backend reward response
+    const xpResult = {
+        challengeTitle: "Connection Problem",
+        xp: result.xp,
+        totalXp: result.totalXp,
+        stars: result.stars,
+        newAchievements: result.newAchievements || []
+    };
 
-            feedback.style.color = "#00ff88";
+    sessionStorage.setItem(
+        "netquestXpResult",
+        JSON.stringify(xpResult)
+    );
 
-            return;
-        }
+    console.log("Challenge 1 submission:", result);
+    console.log("XP screen data:", xpResult);
+
+    // Redirect to the dedicated XP screen
+    window.location.href = "/xp-screen.html";
+
+    return;
+}
 
         // Deduct XP for an unsuccessful attempt
         currentXP = Math.max(minimumXP, currentXP - deduction);

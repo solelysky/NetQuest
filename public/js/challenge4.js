@@ -816,15 +816,40 @@ async function checkAnswer() {
 
         }
 
-        if (result.correct) {
+      
+if (result.correct) {
 
-            answerFeedback.textContent =
-                result.feedback ||
-                `Challenge completed! Accuracy: ${result.accuracy}%.`;
+    answerFeedback.textContent =
+        result.feedback ||
+        `Challenge completed! Accuracy: ${result.accuracy}%.`;
 
-            answerFeedback.classList.add("success");
+    answerFeedback.classList.add("success");
 
-        } else {
+    // Prepare XP screen data using the backend response
+    const xpResult = {
+        challengeTitle: "Wrong Network",
+        xp: result.xp,
+        totalXp: result.totalXp,
+        stars: result.stars,
+        newAchievements: result.newAchievements || []
+    };
+
+    // Save the result for the XP screen
+    sessionStorage.setItem(
+        "netquestXpResult",
+        JSON.stringify(xpResult)
+    );
+
+    console.log("Challenge 4 submission:", result);
+    console.log("XP screen data:", xpResult);
+
+    // Redirect to the XP screen
+    window.location.href = "/xp-screen.html";
+
+    return;
+
+} else {
+
 
             answerFeedback.textContent =
                 result.feedback ||

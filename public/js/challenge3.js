@@ -226,29 +226,51 @@ checkButton.addEventListener("click", async function () {
         const pc3IsValid = result.fieldResults.pc3IP;
         const serverIsValid = result.fieldResults.serverIP;
 
-        // Both fields are correct according to Express
-        if (result.correct) {
+        
+// Both fields are correct according to Express
+if (result.correct) {
 
-            markDeviceResolved(
-                pc3Input,
-                pc3CurrentIP,
-                pc3Warning,
-                2,
-                pc3IP
-            );
+    markDeviceResolved(
+        pc3Input,
+        pc3CurrentIP,
+        pc3Warning,
+        2,
+        pc3IP
+    );
 
-            markDeviceResolved(
-                serverInput,
-                serverCurrentIP,
-                serverWarning,
-                4,
-                serverIP
-            );
+    markDeviceResolved(
+        serverInput,
+        serverCurrentIP,
+        serverWarning,
+        4,
+        serverIP
+    );
 
-            completeChallenge(pc3IP, serverIP);
+    completeChallenge(pc3IP, serverIP);
 
-            return;
-        }
+    // Save the actual backend reward response
+    const xpResult = {
+        challengeTitle: "Address Clash",
+        xp: result.xp,
+        totalXp: result.totalXp,
+        stars: result.stars,
+        newAchievements: result.newAchievements || []
+    };
+
+    sessionStorage.setItem(
+        "netquestXpResult",
+        JSON.stringify(xpResult)
+    );
+
+    console.log("Challenge 3 submission:", result);
+    console.log("XP screen data:", xpResult);
+
+    // Redirect to the dedicated XP screen
+    window.location.href = "/xp-screen.html";
+
+    return;
+}
+
 
         // Deduct XP for an unsuccessful attempt
         currentXP = Math.max(minimumXP, currentXP - xpDeduction);

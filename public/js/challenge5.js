@@ -879,6 +879,24 @@ document.addEventListener("DOMContentLoaded", () => {
             console.log("Challenge 5 submission:", result);
             console.log("Total XP:", result.totalXp);
 
+const xpResult = {
+    challengeTitle: "No Address Given",
+    xp: result.xp,
+    totalXp: result.totalXp,
+    stars: result.stars,
+    newAchievements: result.newAchievements || []
+};
+
+sessionStorage.setItem(
+    "netquestXpResult",
+    JSON.stringify(xpResult)
+);
+
+console.log("XP screen data:", xpResult);
+
+window.location.href = "/xp-screen.html";
+return;
+
         } catch (error) {
 
             console.error(

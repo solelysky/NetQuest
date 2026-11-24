@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,80 +44,89 @@
     </section>
 
     <!-- NETWORK TOPOLOGY -->
-<section class="topology-section">
-    <h2>Network Topology</h2>
+    <section class="topology-section">
+        <h2>Network Topology</h2>
 
-    <div class="clash-topology">
+        <div class="clash-topology">
 
-        <div class="clash-core">
+            <div class="clash-core">
 
-            <div class="network-device router">
-                <div class="device-icon">◉</div>
-                <span>Router</span>
-                <small>192.168.5.1</small>
-            </div>
-
-            <div class="clash-link"></div>
-
-            <div class="network-device switch">
-                <div class="device-icon">▣</div>
-                <span>Switch</span>
-                <small>Central connection</small>
-            </div>
-
-            <div class="clash-link"></div>
-
-            <div class="clash-bus">
-                <span>DEVICE CONNECTIONS</span>
-            </div>
-
-        </div>
-
-        <div class="clash-device-grid">
-
-            <div class="clash-device-card">
-                <div class="network-device pc">
-                    <div class="device-icon">▰</div>
-                    <span>PC-1</span>
-                    <small>192.168.5.10</small>
+                <div class="network-device router">
+                    <div class="device-icon">◉</div>
+                    <span>Router</span>
+                    <small>192.168.5.1</small>
                 </div>
-            </div>
 
-            <div class="clash-device-card">
-                <div class="network-device pc">
-                    <div class="device-icon">▰</div>
-                    <span>PC-2</span>
-                    <small>192.168.5.20</small>
-                </div>
-            </div>
+                <div class="clash-link"></div>
 
-            <div class="clash-device-card">
-                <div class="network-device pc">
-                    <div class="device-icon">▰</div>
-                    <span>PC-3</span>
-                    <small>192.168.5.20</small>
-                </div>
-            </div>
-
-            <div class="clash-device-card">
-                <div class="network-device pc">
-                    <div class="device-icon">▰</div>
-                    <span>PC-4</span>
-                    <small>192.168.5.30</small>
-                </div>
-            </div>
-
-            <div class="clash-device-card">
-                <div class="network-device server">
+                <div class="network-device switch">
                     <div class="device-icon">▣</div>
-                    <span>Server</span>
-                    <small>192.168.5.30</small>
+                    <span>Switch</span>
+                    <small>Central connection</small>
                 </div>
+
+                <div class="clash-link"></div>
+
+                <div class="clash-bus">
+                    <span>DEVICE CONNECTIONS</span>
+                </div>
+
+            </div>
+
+            <div class="clash-device-grid">
+
+                <!-- PC-1 -->
+                <div class="clash-device-card">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-1</span>
+                        <small>192.168.5.10</small>
+                    </div>
+                </div>
+
+                <!-- PC-2 -->
+                <div class="clash-device-card">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-2</span>
+                        <small>192.168.5.20</small>
+                    </div>
+                    <div class="device-status">IP CONFLICT A</div>
+                </div>
+
+                <!-- PC-3 -->
+                <div class="clash-device-card">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-3</span>
+                        <small>192.168.5.20</small>
+                    </div>
+                    <div class="device-status">IP CONFLICT A</div>
+                </div>
+
+                <!-- PC-4 -->
+                <div class="clash-device-card">
+                    <div class="network-device pc">
+                        <div class="device-icon">▰</div>
+                        <span>PC-4</span>
+                        <small>192.168.5.30</small>
+                    </div>
+                    <div class="device-status">IP CONFLICT B</div>
+                </div>
+
+                <!-- SERVER -->
+                <div class="clash-device-card">
+                    <div class="network-device server">
+                        <div class="device-icon">▣</div>
+                        <span>Server</span>
+                        <small>192.168.5.30</small>
+                    </div>
+                    <div class="device-status">IP CONFLICT B</div>
+                </div>
+
             </div>
 
         </div>
-
-    </div>
     </section>
 
     <!-- DIAGNOSTIC RESULTS -->
