@@ -28,7 +28,7 @@ async function getPlayerData(userId) {
   const [[done]] = await db.query(
     'SELECT COUNT(DISTINCT challenge_id) AS n FROM attempts WHERE user_id = ? AND solved = 1', [userId]);
 
-  const [[all]] = await db.query('SELECT COUNT(*) AS n FROM challenges');
+ const totalChallenges = 6;
 
   const [[stars]] = await db.query(
     `SELECT COALESCE(SUM(best), 0) AS n
@@ -93,9 +93,9 @@ async function getPlayerData(userId) {
     xp,
     averageAccuracy: num(totals.avg_accuracy),
     completed: num(done.n),
-    total: num(all.n),
+    total: totalChallenges,
     stars: num(stars.n),
-    nextChallenge: next.n === null ? num(all.n) : num(next.n),
+    nextChallenge: next.n === null ? totalChallenges : num(next.n),
     topics: topics.map((t) => ({
       name: t.name,
       accuracy: num(t.accuracy),

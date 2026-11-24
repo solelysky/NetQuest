@@ -71,6 +71,37 @@ body {
     color: #39ff88;
 }
 
+/* HEADER ACTIONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.dashboard-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid #245638;
+    background: #0b110e;
+    color: #39ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.dashboard-button:hover {
+    background: #39ff88;
+    border-color: #39ff88;
+    color: #061009;
+    box-shadow: 0 0 12px rgba(57, 255, 136, 0.25);
+}
+
 .system-status {
     display: flex;
     align-items: center;
@@ -380,121 +411,6 @@ body {
     box-shadow: 0 0 12px rgba(57, 255, 136, 0.3);
 }
 
-/* FOOTER */
-
-.page-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 20px 0 5px;
-    border-top: 1px solid #245638;
-    color: #718477;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 8px;
-    letter-spacing: 1px;
-}
-
-.page-footer p {
-    margin: 0;
-}
-
-.page-footer span {
-    color: #39ff88;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 900px) {
-    .mission-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 650px) {
-    .level-page {
-        padding: 22px 16px;
-    }
-
-    .page-header {
-        align-items: flex-start;
-    }
-
-    .brand-label {
-        font-size: 7px;
-    }
-
-    .brand h1 {
-        font-size: 18px;
-    }
-
-    .system-status {
-        font-size: 7px;
-    }
-
-    .welcome-section {
-        padding: 42px 0 28px;
-    }
-
-    .overview-section {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        margin-bottom: 40px;
-    }
-
-    .overview-card {
-        padding: 17px;
-    }
-
-    .overview-card strong {
-        font-size: 21px;
-    }
-
-    .missions-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .mission-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .mission-card {
-        min-height: 300px;
-    }
-
-    .page-footer {
-        align-items: flex-start;
-        flex-direction: column;
-        line-height: 1.6;
-    }
-}
-
-@media (max-width: 380px) {
-    .brand-symbol {
-        width: 40px;
-        height: 40px;
-        font-size: 12px;
-    }
-
-    .brand h1 {
-        font-size: 16px;
-    }
-
-    .system-status {
-        font-size: 6px;
-        gap: 5px;
-    }
-
-    .mission-footer {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .play-button {
-        width: 100%;
-    }
-}
 /* FEEDBACK SECTION */
 
 .feedback-section {
@@ -548,9 +464,100 @@ body {
     transform: translateY(-2px);
 }
 
-/* MOBILE FEEDBACK SECTION */
+/* FOOTER */
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0 5px;
+    border-top: 1px solid #245638;
+    color: #718477;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.page-footer p {
+    margin: 0;
+}
+
+.page-footer span {
+    color: #39ff88;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .mission-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 @media (max-width: 650px) {
+    .level-page {
+        padding: 22px 16px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+    }
+
+    .brand-label {
+        font-size: 7px;
+    }
+
+    .brand h1 {
+        font-size: 18px;
+    }
+
+    .header-actions {
+        align-items: flex-end;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dashboard-button {
+        font-size: 7px;
+        padding: 8px 10px;
+    }
+
+    .system-status {
+        font-size: 7px;
+    }
+
+    .welcome-section {
+        padding: 42px 0 28px;
+    }
+
+    .overview-section {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 40px;
+    }
+
+    .overview-card {
+        padding: 17px;
+    }
+
+    .overview-card strong {
+        font-size: 21px;
+    }
+
+    .missions-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-card {
+        min-height: 300px;
+    }
+
     .feedback-section {
         margin-top: 35px;
         padding: 28px 18px;
@@ -563,5 +570,42 @@ body {
     .feedback-button {
         width: 100%;
         box-sizing: border-box;
+    }
+
+    .page-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 380px) {
+    .brand-symbol {
+        width: 40px;
+        height: 40px;
+        font-size: 12px;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .system-status {
+        font-size: 6px;
+        gap: 5px;
+    }
+
+    .dashboard-button {
+        font-size: 6px;
+        padding: 7px 8px;
+    }
+
+    .mission-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .play-button {
+        width: 100%;
     }
 }

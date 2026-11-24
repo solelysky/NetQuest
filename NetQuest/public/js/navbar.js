@@ -1,13 +1,14 @@
+
 /**
  * NetQuest shared navbar.
  *
  * On any page add, right after <body>:
  *     <div id="site-nav" data-active="dashboard"></div>
  *     <script src="js/navbar.js"></script>
- * data-active = dashboard | challenges   (highlights that link)
+ * data-active = dashboard | leaderboard | history
  *
- * To show the player's name:   NetQuestNav.setUser('PacketHunter_21');
- * To add or rename a link, edit the LINKS list below. Every page updates.
+ * To show the player's name: NetQuestNav.setUser('PacketHunter_21');
+ * To add or rename a link, edit the LINKS list below.
  */
 (function () {
   'use strict';
@@ -16,7 +17,6 @@
 
   var LINKS = [
     { key: 'dashboard',   label: 'Dashboard',   href: 'dashboard.html' },
-    { key: 'challenges',  label: 'Challenges',  href: 'challenges.html' },
     { key: 'leaderboard', label: 'Leaderboard', href: 'dashboard.html#leaderboard' },
     { key: 'history',     label: 'History',     href: 'history.html' }
   ];
@@ -75,7 +75,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && nb.classList.contains('open')) { setOpen(false); toggle.focus(); }
   });
-  function onViewport(e) { if (!e.matches) setOpen(false); }   // back to desktop: reset
+  function onViewport(e) { if (!e.matches) setOpen(false); }
   if (MOBILE.addEventListener) MOBILE.addEventListener('change', onViewport);
   else MOBILE.addListener(onViewport);
 

@@ -71,6 +71,37 @@ body {
     color: #39ff88;
 }
 
+/* HEADER ACTIONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.dashboard-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid #245638;
+    background: #0b110e;
+    color: #39ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.dashboard-button:hover {
+    background: #39ff88;
+    border-color: #39ff88;
+    color: #061009;
+    box-shadow: 0 0 12px rgba(57, 255, 136, 0.25);
+}
+
 .system-status {
     display: flex;
     align-items: center;
@@ -380,6 +411,59 @@ body {
     box-shadow: 0 0 12px rgba(57, 255, 136, 0.3);
 }
 
+/* FEEDBACK SECTION */
+
+.feedback-section {
+    margin-top: 55px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(57, 255, 136, 0.04);
+    border: 1px solid rgba(57, 255, 136, 0.2);
+    border-radius: 12px;
+}
+
+.feedback-section > p:first-child {
+    color: #39ff88;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.feedback-section h2 {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.feedback-section > p:nth-of-type(2) {
+    color: #a0a0a0;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.feedback-button {
+    display: inline-block;
+    padding: 13px 24px;
+    background: #39ff88;
+    color: #07110b;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.feedback-button:hover {
+    background: #ffffff;
+    box-shadow: 0 0 18px rgba(57, 255, 136, 0.35);
+    transform: translateY(-2px);
+}
+
 /* FOOTER */
 
 .page-footer {
@@ -428,6 +512,17 @@ body {
         font-size: 18px;
     }
 
+    .header-actions {
+        align-items: flex-end;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dashboard-button {
+        font-size: 7px;
+        padding: 8px 10px;
+    }
+
     .system-status {
         font-size: 7px;
     }
@@ -463,6 +558,20 @@ body {
         min-height: 300px;
     }
 
+    .feedback-section {
+        margin-top: 35px;
+        padding: 28px 18px;
+    }
+
+    .feedback-section h2 {
+        font-size: 18px;
+    }
+
+    .feedback-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
     .page-footer {
         align-items: flex-start;
         flex-direction: column;
@@ -484,6 +593,11 @@ body {
     .system-status {
         font-size: 6px;
         gap: 5px;
+    }
+
+    .dashboard-button {
+        font-size: 6px;
+        padding: 7px 8px;
     }
 
     .mission-footer {
